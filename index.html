@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#2A160F">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Tell Naughty Dates what you thought of the sample: a date filled with peanut butter and covered in chocolate.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Naughty Dates">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Naughty Dates — Feedback</title>
+<style>
+  :root {
+    --ink: #2A160F;
+    --muted: #6A4536;
+    --cream: #FBF6EF;
+    --paper: #FFFCF8;
+    --line: #E4D0BA;
+    --caramel: #C47B2B;
+    --choc: #6F3B22;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--sans);
+    color: var(--ink);
+    background:
+      radial-gradient(520px 320px at 110% -10%, rgba(224, 160, 74, 0.55), transparent 60%),
+      radial-gradient(480px 360px at -20% 110%, rgba(138, 74, 42, 0.2), transparent 55%),
+      var(--cream);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  body::before {
+    content: "";
+    display: block;
+    height: env(safe-area-inset-top);
+    background: #2A160F;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  button, input, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; padding: 0; }
+  button, .lockup, .brand {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  :focus { outline: none; }
+  :focus-visible { outline: 3px solid #E0A04A; outline-offset: 3px; }
+  ::selection { background: #E8C48A; color: #2A160F; }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .screen {
+    width: min(680px, 100%);
+    margin: 0 auto;
+    min-height: calc(100vh - env(safe-area-inset-top));
+    min-height: calc(100dvh - env(safe-area-inset-top));
+    padding: 16px 22px calc(16px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+  }
+  .lockup { text-align: center; transition: transform 0.15s ease; }
+  .lockup.is-holding, .brand.is-holding { transform: scale(0.96); }
+  .logo {
+    width: 210px;
+    height: auto;
+    display: block;
+    margin: 8px auto 0;
+    filter: drop-shadow(0 14px 16px rgba(42, 22, 15, 0.22));
+  }
+  .thanks .logo { width: 116px; margin-top: 0; }
+  .kicker {
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #9A5A32;
+    margin: 14px 0 0;
+  }
+  .kicker.on-dark { color: #E7B56A; margin: 0 0 12px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--ink); }
+  .start h1 {
+    font-size: 52px;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin: 6px 0 0;
+  }
+  .start h1 em { font-style: italic; color: var(--choc); font-weight: 600; }
+  .tag {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    margin: 8px 0 0;
+    color: var(--choc);
+  }
+  .lead {
+    font-size: 18px;
+    line-height: 1.45;
+    text-align: center;
+    margin: 18px auto 0;
+    max-width: 34rem;
+  }
+  h1.q {
+    font-size: 34px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-align: left;
+    margin: 12px 0 8px;
+  }
+  h1.q.long { font-size: 26px; line-height: 1.22; }
+  .hint {
+    text-align: left;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    font-weight: 700;
+    font-size: 16px;
+    transition: transform 0.15s ease;
+  }
+  .mini { width: 28px; height: 28px; display: block; flex: 0 0 auto; }
+  .icon-btn, .icon-spacer {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+  }
+  .icon-btn { border-radius: 14px; }
+  .icon-btn:active { background: rgba(42, 22, 15, 0.06); }
+  .step-no {
+    min-width: 4.8em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .progress {
+    height: 8px;
+    background: rgba(42, 22, 15, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .progress > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #E0A04A, #6F3B22);
+    border-radius: 99px;
+    width: 0;
+  }
+  .banner {
+    background: #F3E2CC;
+    border-radius: 16px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .banner button {
+    min-height: 44px;
+    padding: 0 4px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--choc);
+  }
+  .scale { display: flex; gap: 8px; margin-top: 14px; }
+  .rate {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 68px;
+    border-radius: 18px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    font-family: var(--serif);
+    font-size: 26px;
+    box-shadow: 0 8px 18px rgba(42, 22, 15, 0.04);
+  }
+  .rate:active, .choice:active, .chip:active, .primary:active, .key:active { transform: scale(0.985); }
+  .scale-ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .scale-now {
+    text-align: center;
+    font-weight: 700;
+    font-size: 18px;
+    min-height: 28px;
+    margin: 8px 0 0;
+  }
+  .choice {
+    width: 100%;
+    min-height: 64px;
+    border-radius: 18px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: left;
+    margin: 10px 0;
+    box-shadow: 0 8px 18px rgba(42, 22, 15, 0.04);
+  }
+  .tick { width: 1.2em; text-align: right; font-size: 18px; }
+  .rate.is-selected, .choice.is-selected, .chip.is-selected {
+    background: var(--ink);
+    color: #FFF6EA;
+    border-color: var(--ink);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .chip {
+    min-height: 52px;
+    min-width: 76px;
+    padding: 12px 16px;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .field { display: block; font-weight: 700; font-size: 16px; margin: 16px 0 6px; }
+  input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    font-size: 18px;
+    line-height: 1.4;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    min-height: 56px;
+    color: var(--ink);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  textarea { min-height: 132px; resize: vertical; }
+  .optin {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 64px;
+    padding: 12px 2px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .optin input {
+    width: 28px;
+    height: 28px;
+    margin-top: 1px;
+    accent-color: #6F3B22;
+    flex: 0 0 auto;
+  }
+  .fineprint { color: var(--muted); font-size: 15px; margin: 0 0 8px; line-height: 1.4; }
+  .alert {
+    background: #F8E6DF;
+    color: #6E2C22;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 16px;
+    margin: 8px 0;
+  }
+  .actions { margin-top: auto; padding-top: 18px; display: flex; flex-direction: column; }
+  .primary, .secondary, .danger, .text-btn, .key {
+    width: 100%;
+  }
+  .primary {
+    min-height: 64px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #7C4630 0%, #4E2918 100%);
+    color: #FFF6EA;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 12px 24px rgba(78, 41, 24, 0.28);
+  }
+  .secondary {
+    min-height: 58px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+  .danger {
+    min-height: 56px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1.5px solid #E4C2B8;
+    color: #8C2F2F;
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 18px;
+  }
+  .text-btn {
+    min-height: 52px;
+    margin-top: 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .foot, .fine {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 12px 0 0;
+  }
+  .thanks { text-align: center; }
+  .thanks h1 {
+    font-size: 48px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 6px 0 0;
+  }
+  .thanks .lead { margin-top: 10px; }
+  .count-wrap { position: relative; width: 140px; height: 140px; margin: 18px auto 0; }
+  .ring { width: 140px; height: 140px; transform: rotate(-90deg); display: block; }
+  .ring-bg { fill: none; stroke: #F0E2D2; stroke-width: 8; }
+  .ring-fg {
+    fill: none;
+    stroke: #C47B2B;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 326.7;
+    stroke-dashoffset: 0;
+    animation: drain 5s linear forwards;
+  }
+  .count-num {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 52px;
+    font-variant-numeric: tabular-nums;
+  }
+  @keyframes drain { to { stroke-dashoffset: 326.7; } }
+  .pin-screen { text-align: center; }
+  .pin-screen h1 { font-size: 40px; letter-spacing: -0.03em; margin: 8px 0; }
+  .dots { display: flex; justify-content: center; gap: 14px; margin: 18px 0 8px; }
+  .dots span {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--choc);
+    background: transparent;
+  }
+  .dots span.on { background: var(--choc); }
+  .shake { animation: shake 0.4s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+  .pin-msg { min-height: 24px; margin: 8px 0 0; color: #8C2F2F; font-weight: 700; font-size: 16px; }
+  .pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .key {
+    min-height: 72px;
+    border-radius: 18px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    font-family: var(--serif);
+    font-size: 28px;
+    box-shadow: 0 8px 18px rgba(42, 22, 15, 0.04);
+  }
+  .key:disabled, button:disabled { opacity: 0.4; }
+  .attract-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-align: center;
+    margin: 18px 0 8px;
+  }
+  .wordmark {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 28px;
+    text-align: center;
+    margin: 4px 0 0;
+  }
+  .wordmark em { font-style: italic; color: var(--choc); }
+  .thumbs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .thumb {
+    min-height: 156px;
+    border-radius: 28px;
+    background: var(--paper);
+    border: 2px solid var(--line);
+    box-shadow: 0 14px 30px rgba(42, 22, 15, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 8px;
+  }
+  .thumb-icon { font-size: 76px; line-height: 1; }
+  .thumb b { font-size: 20px; font-weight: 700; }
+  .mini-logo { width: 32px; height: 32px; object-fit: contain; display: block; }
+  .storage-flag {
+    position: fixed;
+    z-index: 40;
+    top: calc(8px + env(safe-area-inset-top));
+    right: 10px;
+    margin: 0;
+    background: #8C2F2F;
+    color: #FFF6EA;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 8px 12px;
+    border-radius: 999px;
+    max-width: calc(100% - 24px);
+  }
+  .storage-flag[hidden] { display: none; }
+  .admin-title {
+    font-size: 36px;
+    letter-spacing: -0.03em;
+    margin: 10px 0 4px;
+  }
+  .hero {
+    background: #2A160F;
+    color: #FFF6EA;
+    border-radius: 28px;
+    padding: 18px;
+    margin-top: 12px;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat {
+    background: rgba(255, 246, 234, 0.08);
+    border-radius: 16px;
+    padding: 12px;
+    min-height: 92px;
+  }
+  .stat b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span { display: block; font-size: 15px; color: #F0D7C4; line-height: 1.25; }
+  .hero-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #F0D7C4;
+  }
+  .hero-note span { white-space: nowrap; }
+  .qcard {
+    background: rgba(255, 252, 248, 0.78);
+    border: 1px solid rgba(90, 50, 30, 0.08);
+    border-radius: 22px;
+    padding: 16px 16px 8px;
+    margin-top: 12px;
+  }
+  .qcard h3 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .avg { margin: 0 0 8px; font-weight: 700; color: var(--choc); font-size: 16px; }
+  .note { margin: 0 0 8px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+  .dist {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "label n" "track track";
+    gap: 4px 8px;
+    margin: 10px 0 12px;
+    align-items: baseline;
+  }
+  .dist-label { grid-area: label; font-size: 16px; line-height: 1.25; }
+  .dist-n { grid-area: n; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 16px; }
+  .dist-n small { color: var(--muted); font-weight: 600; margin-left: 4px; }
+  .track { grid-area: track; height: 12px; background: #F0E2D2; border-radius: 99px; overflow: hidden; }
+  .fill { display: block; height: 100%; width: 0; background: #E0A04A; border-radius: 99px; }
+  .fill.hot { background: #6F3B22; }
+  .comment { padding: 12px 0; border-top: 1px solid var(--line); }
+  .comment p { margin: 0; font-size: 17px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .comment .meta { margin-top: 6px; color: var(--muted); font-size: 15px; }
+  .emails li {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .sheet {
+    width: min(440px, 100%);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 24px;
+    padding: 22px;
+  }
+  .sheet h3 { font-size: 28px; margin: 0 0 8px; }
+  .sheet p { font-size: 17px; line-height: 1.4; margin: 0 0 8px; }
+  .sheet textarea {
+    font-size: 16px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    min-height: 180px;
+    margin: 8px 0;
+  }
+  dialog {
+    border: none;
+    padding: 0;
+    background: transparent;
+    max-width: calc(100vw - 32px);
+  }
+  dialog::backdrop { background: rgba(42, 22, 15, 0.52); }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(12px);
+    background: #2A160F;
+    color: #FFF6EA;
+    padding: 14px 18px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
+    font-size: 16px;
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (min-width: 800px) {
+    .start h1 { font-size: 68px; }
+    .attract-title { font-size: 64px; }
+    .thumb { min-height: 240px; border-radius: 36px; }
+    .thumb-icon { font-size: 120px; }
+    .thumb b { font-size: 28px; }
+    .wordmark { font-size: 36px; }
+    h1.q { font-size: 44px; }
+    h1.q.long { font-size: 34px; }
+    .thanks h1 { font-size: 60px; }
+    .choice { min-height: 76px; font-size: 22px; }
+    .rate { min-height: 84px; font-size: 32px; }
+    .primary { min-height: 72px; font-size: 22px; }
+    .screen { padding-left: 28px; padding-right: 28px; }
+    .logo { width: 240px; }
+  }
+  @media (max-width: 360px) {
+    .start h1 { font-size: 42px; }
+    .attract-title { font-size: 34px; }
+    .thumb { min-height: 132px; }
+    .thumb-icon { font-size: 64px; }
+    .thumb b { font-size: 17px; }
+    h1.q { font-size: 30px; }
+    .screen { padding-left: 16px; padding-right: 16px; }
+    .scale { gap: 6px; }
+    .rate { min-height: 60px; font-size: 22px; border-radius: 14px; }
+    .choice { font-size: 18px; min-height: 60px; padding: 12px 14px; }
+    .stat b { font-size: 28px; }
+  }
+  @media (min-height: 1000px) {
+    .screen:not(.admin) { justify-content: center; }
+    .screen:not(.admin) .actions { margin-top: 28px; }
+    .start .lockup { margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<p id="storage-flag" class="storage-flag" hidden>Not saving on this device</p>
+<div id="live" class="sr" aria-live="polite"></div>
+<noscript>
+  <p class="lead" style="padding:24px">Naughty Dates feedback needs JavaScript, which is already in this page. Enable it for this tab, then reload.</p>
+</noscript>
+<script>
+"use strict";
+
+var STORAGE_KEY = "naughty-dates.responses.v1";
+var DRAFT_KEY = "naughty-dates.draft.v1";
+var THANKS_KEY = "naughty-dates.thanks-until.v1";
+var PIN = "2580";
+var THANKS_MS = 5000;
+var IDLE_MS = 120000;
+var LONG_PRESS_MS = 3000;
+var TAP_WINDOW_MS = 4000;
+var PIN_LOCK_MS = 20000;
+
+// Café till test. Each person is shown one of these single-piece prices, chosen at random.
+// Edit this list to try different prices. Use numbers, in pounds.
+var CAFE_TEST_PRICES = [2, 3, 4];
+
+// Chips for the two "one piece in a café" price questions.
+var PUT_OFF = [
+  { value: "too_sweet", label: "Too sweet" },
+  { value: "too_much_pb", label: "Too much peanut butter" },
+  { value: "too_little_pb", label: "Not enough peanut butter" },
+  { value: "chocolate", label: "Chocolate" },
+  { value: "date_texture", label: "Texture of the date" },
+  { value: "too_dry", label: "Too dry" },
+  { value: "too_sticky", label: "Too sticky" },
+  { value: "dont_like_dates", label: "Don't like dates" },
+  { value: "allergy", label: "Allergy / dietary" },
+  { value: "price", label: "Price" },
+  { value: "other", label: "Other" }
+];
+
+var PIECE_PRICE_CHIPS = [
+  { value: "1", label: "£1" },
+  { value: "1.50", label: "£1.50" },
+  { value: "2", label: "£2" },
+  { value: "2.50", label: "£2.50" },
+  { value: "3", label: "£3" },
+  { value: "3.50", label: "£3.50" },
+  { value: "4", label: "£4" },
+  { value: "5", label: "£5" },
+  { value: "6+", label: "£6+" }
+];
+
+var AGE_OPTIONS = [
+  { value: "under_18", label: "Under 18" },
+  { value: "18_24", label: "18–24" },
+  { value: "25_34", label: "25–34" },
+  { value: "35_44", label: "35–44" },
+  { value: "45_54", label: "45–54" },
+  { value: "55_plus", label: "55+" },
+  { value: "prefer_not", label: "Prefer not to say" }
+];
+
+var BUY_SCORE = { definitely: 5, probably: 4, not_sure: 3, probably_not: 2, no: 1 };
+
+var STEPS = [
+  {
+    id: "overall",
+    kind: "rating",
+    title: "Overall, how much did you like it?",
+    hint: "One bite. Honest score.",
+    low: "Not for me",
+    high: "Loved it",
+    labels: ["Didn't like it", "It was ok", "Liked it", "Really liked it", "Loved it"]
+  },
+  {
+    id: "chocolate",
+    kind: "rating",
+    title: "How was the taste of the chocolate?",
+    hint: "Score the flavour, not how thick the coat is.",
+    low: "Not for me",
+    high: "Outstanding",
+    labels: ["Not for me", "It was ok", "Good", "Great", "Outstanding"]
+  },
+  {
+    id: "peanutButter",
+    kind: "single",
+    title: "Peanut butter amount?",
+    options: [
+      { value: "too_little", label: "Too little" },
+      { value: "just_right", label: "Just right" },
+      { value: "too_much", label: "Too much" }
+    ]
+  },
+  {
+    id: "sweetness",
+    kind: "single",
+    title: "Sweetness?",
+    options: [
+      { value: "not_enough", label: "Not sweet enough" },
+      { value: "just_right", label: "Just right" },
+      { value: "too_sweet", label: "Too sweet" }
+    ]
+  },
+  {
+    id: "moisture",
+    kind: "single",
+    title: "The date fruit — moisture?",
+    options: [
+      { value: "too_dry", label: "Too dry" },
+      { value: "just_right", label: "Just right" },
+      { value: "too_juicy", label: "Too juicy" }
+    ]
+  },
+  {
+    id: "chewiness",
+    kind: "single",
+    title: "The date fruit — chewiness?",
+    options: [
+      { value: "too_soft", label: "Too soft" },
+      { value: "just_right", label: "Just right" },
+      { value: "too_chewy", label: "Too chewy" }
+    ]
+  },
+  {
+    id: "texture",
+    kind: "rating",
+    title: "Texture of the whole bite?",
+    hint: "Chocolate, peanut butter and the date together.",
+    low: "Unpleasant",
+    high: "Lovely",
+    labels: ["Unpleasant", "A bit off", "Fine", "Nice", "Lovely"]
+  },
+  {
+    id: "size",
+    kind: "single",
+    title: "Size of one piece?",
+    options: [
+      { value: "too_small", label: "Too small" },
+      { value: "just_right", label: "Just right" },
+      { value: "too_big", label: "Too big" }
+    ]
+  },
+  {
+    id: "wouldBuy",
+    kind: "single",
+    title: "Would you buy them?",
+    options: [
+      { value: "definitely", label: "Definitely" },
+      { value: "probably", label: "Probably" },
+      { value: "not_sure", label: "Not sure" },
+      { value: "probably_not", label: "Probably not" },
+      { value: "no", label: "No" }
+    ]
+  },
+  {
+    id: "cafeBuy",
+    kind: "single",
+    title: "Would you buy one next to the café till?",
+    options: [
+      { value: "yes_definitely", label: "Yes definitely" },
+      { value: "probably", label: "Probably" },
+      { value: "probably_not", label: "Probably not" },
+      { value: "no", label: "No" }
+    ]
+  },
+  {
+    id: "tooCheap",
+    kind: "single",
+    layout: "chips",
+    title: "At what price would it feel so cheap you'd doubt the quality?",
+    hint: "One piece, in a café.",
+    options: PIECE_PRICE_CHIPS
+  },
+  {
+    id: "tooExpensive",
+    kind: "single",
+    layout: "chips",
+    title: "At what price would it be too expensive to consider?",
+    hint: "One piece, in a café.",
+    options: PIECE_PRICE_CHIPS
+  },
+  {
+    id: "flavours",
+    kind: "multi",
+    title: "Which flavour variations would you try?",
+    hint: "Pick any that sound good. Or none.",
+    options: [
+      { value: "dark", label: "Dark chocolate" },
+      { value: "white", label: "White chocolate" },
+      { value: "salted", label: "Salted" },
+      { value: "almond", label: "Almond butter" },
+      { value: "pistachio", label: "Pistachio" },
+      { value: "coconut", label: "Coconut" },
+      { value: "nut_free", label: "Nut-free" },
+      { value: "vegan", label: "Vegan" }
+    ]
+  },
+  {
+    id: "change",
+    kind: "text",
+    title: "What would you change?",
+    hint: "Optional. Salt, size, the name, the lot."
+  },
+  {
+    id: "contact",
+    kind: "contact",
+    title: "Give us your email if you'd like us to let you know when we launch (optional)",
+    hint: "Everything on this page is optional."
+  }
+];
+
+var CSV_COLUMNS = [
+  { header: "id", value: function (r) { return r.id || ""; } },
+  { header: "submitted_at", value: function (r) { return r.submittedAt || ""; } },
+  { header: "first_impression", value: function (r) { return impressionLabel(r.firstImpression); } },
+  { header: "put_off", value: function (r) { return putOffLabels(r.putOff); } },
+  { header: "put_off_note", value: function (r) { return String(r.putOffNote || "").trim(); } },
+  { header: "overall", value: function (r) { return r.overall == null ? "" : r.overall; } },
+  { header: "chocolate", value: function (r) { return r.chocolate == null ? "" : r.chocolate; } },
+  { header: "peanut_butter", value: function (r) { return optionLabel("peanutButter", r.peanutButter); } },
+  { header: "sweetness", value: function (r) { return optionLabel("sweetness", r.sweetness); } },
+  { header: "moisture", value: function (r) { return optionLabel("moisture", r.moisture); } },
+  { header: "chewiness", value: function (r) { return optionLabel("chewiness", r.chewiness); } },
+  { header: "texture", value: function (r) { return r.texture == null ? "" : r.texture; } },
+  { header: "size", value: function (r) { return optionLabel("size", r.size); } },
+  { header: "would_buy", value: function (r) { return optionLabel("wouldBuy", r.wouldBuy); } },
+  { header: "cafe_price_shown", value: function (r) { return formatPounds(r.cafePriceShown); } },
+  { header: "cafe_would_buy", value: function (r) { return optionLabel("cafeBuy", r.cafeBuy); } },
+  { header: "price_too_cheap", value: function (r) { return formatPounds(r.tooCheap); } },
+  { header: "price_too_expensive", value: function (r) { return formatPounds(r.tooExpensive); } },
+  { header: "flavours", value: function (r) { return flavourLabels(r.flavours); } },
+  { header: "would_change", value: function (r) { return String(r.change || "").trim(); } },
+  { header: "email", value: function (r) { return r.emailOptIn ? (r.email || "") : ""; } },
+  { header: "email_opt_in", value: function (r) { return r.emailOptIn ? "yes" : "no"; } },
+  { header: "age_band", value: function (r) { return optionLabel("ageBand", r.ageBand); } }
+];
+
+var state = {
+  screen: "start",
+  step: 0,
+  shortStep: 0,
+  answers: {},
+  restored: false,
+  pin: "",
+  pinError: "",
+  pinFails: 0,
+  pinLockedUntil: 0,
+  returnScreen: "start",
+  modal: null,
+  jsonText: "",
+  contactError: "",
+  thanksUntil: 0,
+  shake: false,
+  storageWarning: "",
+  submitting: false
+};
+
+var timers = { advance: 0, thanks: 0, idle: 0, press: 0, thanksTick: 0, lockTick: 0 };
+var press = null;
+var tapTimes = [];
+var storageBroken = false;
+var exporting = false;
+var copying = false;
+
+function esc(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+  });
+}
+
+function announce(text) {
+  var el = document.getElementById("live");
+  if (!el) return;
+  el.textContent = "";
+  setTimeout(function () { el.textContent = text; }, 30);
+}
+
+function toast(message) {
+  var el = document.querySelector(".toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "toast";
+    el.setAttribute("role", "status");
+    document.body.appendChild(el);
+  }
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { el.classList.remove("show"); }, 2800);
+}
+
+function clearTimers() {
+  clearTimeout(timers.advance);
+  clearTimeout(timers.thanks);
+  clearTimeout(timers.idle);
+  clearTimeout(timers.press);
+  clearInterval(timers.thanksTick);
+  clearInterval(timers.lockTick);
+}
+
+function logoMarkup(cls) {
+  return ''
+    + '<svg class="' + (cls || "logo") + '" viewBox="0 0 220 170" aria-hidden="true">'
+    + '<defs>'
+    + '<linearGradient id="ndChoc" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0" stop-color="#C48858"/>'
+    + '<stop offset="0.45" stop-color="#7A4328"/>'
+    + '<stop offset="1" stop-color="#3C2116"/>'
+    + '</linearGradient>'
+    + '<linearGradient id="ndPb" x1="0" y1="0" x2="0" y2="1">'
+    + '<stop offset="0" stop-color="#F8E7C4"/>'
+    + '<stop offset="1" stop-color="#D9A441"/>'
+    + '</linearGradient>'
+    + '<mask id="ndBite"><rect width="220" height="170" fill="white"/><circle cx="172" cy="62" r="22" fill="black"/></mask>'
+    + '<clipPath id="ndBiteClip"><circle cx="172" cy="62" r="22"/></clipPath>'
+    + '</defs>'
+    + '<g mask="url(#ndBite)">'
+    + '<g transform="rotate(-16 108 92)">'
+    + '<ellipse cx="108" cy="92" rx="78" ry="46" fill="url(#ndChoc)"/>'
+    + '<ellipse cx="88" cy="76" rx="26" ry="11" fill="#F6E2B8" opacity="0.38"/>'
+    + '<path d="M64 98c24 12 50 10 72-6" fill="none" stroke="#E8C07A" stroke-width="4" stroke-linecap="round"/>'
+    + '</g></g>'
+    + '<g clip-path="url(#ndBiteClip)"><circle cx="156" cy="74" r="16" fill="url(#ndPb)"/></g>'
+    + '</svg>';
+}
+
+function logoImg(kind) {
+  var cls = kind === "mini" ? "mini-logo" : "logo";
+  return '<img class="' + cls + '" src="logo.png" alt="" data-logo="1">';
+}
+
+function miniMark() {
+  return logoImg("mini");
+}
+
+var STORAGE_WARNING = "Answers are not being saved on this device. Storage is blocked, often by Private Browsing. Use a normal Safari tab or the Home Screen icon.";
+
+function syncStorageFlag() {
+  var el = document.getElementById("storage-flag");
+  if (!el) return;
+  if (state.storageWarning) {
+    el.hidden = false;
+    el.textContent = "Not saving on this device";
+  } else {
+    el.hidden = true;
+  }
+}
+
+function noteStorageFailure() {
+  storageBroken = true;
+  state.storageWarning = STORAGE_WARNING;
+  syncStorageFlag();
+}
+
+function probeStorage() {
+  try {
+    var key = STORAGE_KEY + ".probe";
+    localStorage.setItem(key, "ok");
+    if (localStorage.getItem(key) !== "ok") throw new Error("readback");
+    localStorage.removeItem(key);
+    return true;
+  } catch (err) {
+    noteStorageFailure();
+    return false;
+  }
+}
+
+function loadResponses() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    var data = JSON.parse(raw);
+    if (!Array.isArray(data)) throw new Error("bad shape");
+    return data.filter(function (item) { return item && typeof item === "object"; });
+  } catch (err) {
+    if (!storageBroken) {
+      storageBroken = true;
+      try {
+        var backup = localStorage.getItem(STORAGE_KEY);
+        if (backup && !localStorage.getItem(STORAGE_KEY + ".backup")) {
+          localStorage.setItem(STORAGE_KEY + ".backup", backup);
+        }
+      } catch (e) { /* keep going */ }
+      state.storageWarning = STORAGE_WARNING;
+    }
+    return [];
+  }
+}
+
+function saveResponses(list) {
+  var payload = JSON.stringify(list);
+  try {
+    localStorage.setItem(STORAGE_KEY, payload);
+    if (localStorage.getItem(STORAGE_KEY) !== payload) throw new Error("verify");
+  } catch (err) {
+    noteStorageFailure();
+    throw err;
+  }
+}
+
+function saveDraft() {
+  try {
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+      step: state.step,
+      shortStep: state.shortStep || 0,
+      screen: state.screen === "short" ? "short" : "question",
+      answers: state.answers
+    }));
+  } catch (err) { /* the finished responses are what must survive */ }
+}
+
+function loadDraft() {
+  try {
+    var raw = sessionStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    var data = JSON.parse(raw);
+    if (!data || typeof data !== "object") return null;
+    if (!data.answers || typeof data.answers !== "object") return null;
+    if (data.screen === "short") {
+      if (data.shortStep !== 0 && data.shortStep !== 1) data.shortStep = 0;
+      return data;
+    }
+    if (!Number.isInteger(data.step) || data.step < 0 || data.step >= STEPS.length) return null;
+    if (!data.screen) data.screen = "question";
+    return data;
+  } catch (err) {
+    return null;
+  }
+}
+
+function clearDraft() {
+  try { sessionStorage.removeItem(DRAFT_KEY); } catch (err) { /* ignore */ }
+}
+
+function draftHasProgress(draft) {
+  if (!draft) return false;
+  if (draft.step > 0) return true;
+  return Object.keys(draft.answers || {}).some(function (key) {
+    var v = draft.answers[key];
+    if (Array.isArray(v)) return v.length > 0;
+    return v !== "" && v != null && v !== false;
+  });
+}
+
+function optionLabel(stepId, value) {
+  if (value == null || value === "") return "";
+  if (stepId === "ageBand") {
+    var age = AGE_OPTIONS.find(function (o) { return o.value === value; });
+    return age ? age.label : String(value);
+  }
+  var step = STEPS.find(function (s) { return s.id === stepId; });
+  if (!step) return String(value);
+  if (step.kind === "rating") {
+    var n = Number(value);
+    return step.labels[n - 1] || String(value);
+  }
+  if (step.options) {
+    var hit = step.options.find(function (o) { return o.value === String(value); });
+    return hit ? hit.label : String(value);
+  }
+  return String(value);
+}
+
+function flavourLabels(values) {
+  var step = STEPS.find(function (s) { return s.id === "flavours"; });
+  var set = {};
+  (values || []).forEach(function (v) { set[v] = true; });
+  return step.options.filter(function (o) { return set[o.value]; }).map(function (o) { return o.label; }).join("; ");
+}
+
+function csvCell(value) {
+  var s = String(value == null ? "" : value);
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function buildCsv(responses) {
+  var headers = CSV_COLUMNS.map(function (c) { return c.header; });
+  var lines = [headers.map(csvCell).join(",")];
+  responses.forEach(function (r) {
+    lines.push(CSV_COLUMNS.map(function (c) { return csvCell(c.value(r)); }).join(","));
+  });
+  return "\uFEFF" + lines.join("\r\n") + "\r\n";
+}
+
+function fileStamp() {
+  var d = new Date();
+  function p(n) { return String(n).padStart(2, "0"); }
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+
+function makeId() {
+  try {
+    if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  } catch (err) { /* fall through */ }
+  return "nd-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+}
+
+function cleanText(value, max) {
+  return String(value || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, max);
+}
+
+function isEmail(value) {
+  if (!value || value.length > 120) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function knownPutOff(values) {
+  var allowed = {};
+  PUT_OFF.forEach(function (o) { allowed[o.value] = true; });
+  return (Array.isArray(values) ? values : []).filter(function (v) { return allowed[v]; });
+}
+
+function putOffLabels(values) {
+  var set = {};
+  knownPutOff(values).forEach(function (v) { set[v] = true; });
+  return PUT_OFF.filter(function (o) { return set[o.value]; }).map(function (o) { return o.label; }).join("; ");
+}
+
+function impressionLabel(value) {
+  if (value === "up") return "Up";
+  if (value === "down") return "Down";
+  return "";
+}
+
+function knownFlavours(values) {
+  var step = STEPS.find(function (s) { return s.id === "flavours"; });
+  var allowed = {};
+  step.options.forEach(function (o) { allowed[o.value] = true; });
+  return (Array.isArray(values) ? values : []).filter(function (v) { return allowed[v]; });
+}
+
+function requiredMissing() {
+  for (var i = 0; i < STEPS.length; i++) {
+    var step = STEPS[i];
+    if (step.kind !== "rating" && step.kind !== "single") continue;
+    var v = state.answers[step.id];
+    if (v == null || v === "") return step.id;
+  }
+  return null;
+}
+
+function contactError() {
+  var email = cleanText(state.answers.email, 120);
+  var opt = !!state.answers.emailOptIn;
+  if (opt && !email) return "Add an email, or leave the box unticked.";
+  if (opt && !isEmail(email)) return "That email doesn't look quite right.";
+  if (email && !opt) return "Tick the box if you're happy for us to email you — or clear the address and carry on.";
+  return "";
+}
+
+function ratingOrBlank(value) {
+  var n = Number(value);
+  return n >= 1 && n <= 5 ? n : "";
+}
+
+function buildRecord(mode) {
+  var email = cleanText(state.answers.email, 120);
+  var opt = mode === "full" && !!state.answers.emailOptIn && isEmail(email);
+  var age = AGE_OPTIONS.some(function (o) { return o.value === state.answers.ageBand; }) ? state.answers.ageBand : "";
+  return {
+    id: makeId(),
+    submittedAt: new Date().toISOString(),
+    firstImpression: state.answers.firstImpression === "up" || state.answers.firstImpression === "down" ? state.answers.firstImpression : "",
+    putOff: knownPutOff(state.answers.putOff),
+    putOffNote: cleanText(state.answers.putOffNote, 600),
+    overall: ratingOrBlank(state.answers.overall),
+    chocolate: ratingOrBlank(state.answers.chocolate),
+    peanutButter: state.answers.peanutButter || "",
+    sweetness: state.answers.sweetness || "",
+    moisture: state.answers.moisture || "",
+    chewiness: state.answers.chewiness || "",
+    texture: ratingOrBlank(state.answers.texture),
+    size: state.answers.size || "",
+    wouldBuy: state.answers.wouldBuy || "",
+    cafePriceShown: cafePriceForRecord(),
+    cafeBuy: state.answers.cafeBuy || "",
+    tooCheap: state.answers.tooCheap || "",
+    tooExpensive: state.answers.tooExpensive || "",
+    flavours: knownFlavours(state.answers.flavours),
+    change: cleanText(state.answers.change, 600),
+    email: opt ? email : "",
+    emailOptIn: opt,
+    ageBand: age
+  };
+}
+
+function formatWhen(iso) {
+  var d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit"
+  }).format(d);
+}
+
+function formatMean(n) {
+  if (n == null || Number.isNaN(n)) return "—";
+  return (Math.round(n * 10) / 10).toFixed(1);
+}
+
+function mean(nums) {
+  if (!nums.length) return null;
+  return nums.reduce(function (a, b) { return a + b; }, 0) / nums.length;
+}
+
+function pickCafePrice() {
+  return CAFE_TEST_PRICES[Math.floor(Math.random() * CAFE_TEST_PRICES.length)];
+}
+
+function ensureCafePrice() {
+  var current = Number(state.answers.cafePriceShown);
+  if (CAFE_TEST_PRICES.indexOf(current) !== -1) return;
+  state.answers.cafePriceShown = pickCafePrice();
+  if (state.screen === "question") saveDraft();
+}
+
+function cafePriceForRecord() {
+  var n = Number(state.answers.cafePriceShown);
+  return CAFE_TEST_PRICES.indexOf(n) === -1 ? "" : n;
+}
+
+function stepTitle(step) {
+  if (!step) return "";
+  if (step.id === "cafeBuy") {
+    ensureCafePrice();
+    return "Imagine you see one of these in a café next to the till. Would you buy one for " + formatPounds(state.answers.cafePriceShown) + "?";
+  }
+  return step.title;
+}
+
+function priceNumber(value) {
+  if (value == null || value === "") return null;
+  var s = String(value);
+  if (s.charAt(s.length - 1) === "+") {
+    var base = Number(s.slice(0, -1));
+    return Number.isFinite(base) ? base : null;
+  }
+  var n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+function formatPounds(value) {
+  if (value == null || value === "") return "";
+  var s = String(value);
+  if (s.charAt(s.length - 1) === "+") return "£" + s.slice(0, -1) + "+";
+  var n = Number(s);
+  if (!Number.isFinite(n)) return "";
+  var cents = Math.round(n * 100);
+  if (cents % 100 === 0) return "£" + (cents / 100);
+  return "£" + (cents / 100).toFixed(2);
+}
+
+function medianPriceLabel(rawValues) {
+  var pairs = rawValues.map(function (raw) {
+    return { raw: raw, n: priceNumber(raw) };
+  }).filter(function (pair) { return pair.n != null; });
+  if (!pairs.length) return "—";
+  pairs.sort(function (a, b) { return a.n - b.n; });
+  var mid = Math.floor(pairs.length / 2);
+  if (pairs.length % 2 === 0 && pairs[mid - 1].n !== pairs[mid].n) {
+    return formatPounds(pairs[mid - 1].raw) + "–" + formatPounds(pairs[mid].raw);
+  }
+  var pick = pairs.length % 2 ? pairs[mid] : pairs[mid - 1];
+  return formatPounds(pick.raw);
+}
+
+function isCafeYes(record) {
+  return record.cafeBuy === "yes_definitely" || record.cafeBuy === "probably";
+}
+
+function ratingNums(responses, id) {
+  return responses.map(function (r) { return Number(r[id]); }).filter(function (n) { return n >= 1 && n <= 5; });
+}
+
+function scrollTop() {
+  window.scrollTo(0, 0);
+}
+
+function resetIdle() {
+  clearTimeout(timers.idle);
+  if (state.screen !== "question" && state.screen !== "short") return;
+  timers.idle = setTimeout(function () {
+    if (state.screen === "question" || state.screen === "short") goStart();
+  }, IDLE_MS);
+}
+
+function goStart() {
+  clearTimers();
+  try { sessionStorage.removeItem(THANKS_KEY); } catch (err) { /* ignore */ }
+  clearDraft();
+  state.screen = "start";
+  state.step = 0;
+  state.shortStep = 0;
+  state.answers = {};
+  state.restored = false;
+  state.contactError = "";
+  state.modal = null;
+  state.submitting = false;
+  render();
+  scrollTop();
+  announce("Naughty Dates. Ready for the next person.");
+}
+
+function beginFull() {
+  clearTimers();
+  try { sessionStorage.removeItem(THANKS_KEY); } catch (err) { /* ignore */ }
+  ensureCafePrice();
+  state.step = 0;
+  state.restored = false;
+  state.contactError = "";
+  state.modal = null;
+  state.screen = "question";
+  state.submitting = false;
+  saveDraft();
+  render();
+  scrollTop();
+  announce("Question 1 of " + STEPS.length + ". " + stepTitle(STEPS[0]));
+  resetIdle();
+}
+
+function thumbsUp() {
+  state.answers = { firstImpression: "up", putOff: [], putOffNote: "" };
+  state.answers.cafePriceShown = pickCafePrice();
+  beginFull();
+}
+
+function thumbsDown() {
+  clearTimers();
+  state.answers = { firstImpression: "down", putOff: [], putOffNote: "" };
+  state.shortStep = 0;
+  state.screen = "short";
+  state.restored = false;
+  state.contactError = "";
+  state.modal = null;
+  state.submitting = false;
+  saveDraft();
+  render();
+  scrollTop();
+  announce("What put you off?");
+  resetIdle();
+}
+
+function togglePutOff(value) {
+  if (state.screen !== "short") return;
+  var cur = {};
+  knownPutOff(state.answers.putOff).forEach(function (v) { cur[v] = true; });
+  if (cur[value]) delete cur[value];
+  else cur[value] = true;
+  state.answers.putOff = PUT_OFF.map(function (o) { return o.value; }).filter(function (v) { return cur[v]; });
+  state.restored = false;
+  saveDraft();
+  render();
+  resetIdle();
+}
+
+function syncShortNote() {
+  var note = document.getElementById("put-off-note");
+  if (note) state.answers.putOffNote = note.value;
+}
+
+function shortNext() {
+  syncShortNote();
+  state.shortStep = 1;
+  state.restored = false;
+  saveDraft();
+  render();
+  scrollTop();
+  announce("Anything else?");
+  resetIdle();
+}
+
+function tellUsMore() {
+  syncShortNote();
+  if (!Array.isArray(state.answers.putOff)) state.answers.putOff = [];
+  beginFull();
+}
+
+function requestRestart() {
+  clearTimeout(timers.advance);
+  if (draftHasProgress({ step: state.step, answers: state.answers })) {
+    state.modal = "restart";
+    render();
+    return;
+  }
+  goStart();
+}
+
+function back() {
+  clearTimeout(timers.advance);
+  if (state.screen === "short") {
+    if (state.shortStep > 0) {
+      state.shortStep = 0;
+      saveDraft();
+      render();
+      scrollTop();
+      resetIdle();
+      return;
+    }
+    goStart();
+    return;
+  }
+  if (state.screen !== "question" || state.step === 0) return;
+  state.step -= 1;
+  state.restored = false;
+  state.contactError = "";
+  saveDraft();
+  render();
+  scrollTop();
+  announce("Question " + (state.step + 1) + " of " + STEPS.length + ". " + stepTitle(STEPS[state.step]));
+  resetIdle();
+}
+
+function choose(step, value) {
+  if (state.screen !== "question") return;
+  if (!step || STEPS[state.step].id !== step.id) return;
+  if (step.kind !== "rating" && step.kind !== "single") return;
+  clearTimeout(timers.advance);
+  state.answers[step.id] = step.kind === "rating" ? Number(value) : String(value);
+  state.restored = false;
+  saveDraft();
+  render();
+  var fromStep = state.step;
+  timers.advance = setTimeout(function () {
+    if (state.screen !== "question" || state.step !== fromStep) return;
+    if (state.step >= STEPS.length - 1) return;
+    state.step += 1;
+    saveDraft();
+    render();
+    scrollTop();
+    announce("Question " + (state.step + 1) + " of " + STEPS.length + ". " + stepTitle(STEPS[state.step]));
+    resetIdle();
+  }, 240);
+  resetIdle();
+}
+
+function toggleFlavour(value) {
+  var step = STEPS[state.step];
+  if (!step || step.kind !== "multi") return;
+  var cur = {};
+  knownFlavours(state.answers.flavours).forEach(function (v) { cur[v] = true; });
+  if (cur[value]) delete cur[value];
+  else cur[value] = true;
+  state.answers.flavours = step.options.map(function (o) { return o.value; }).filter(function (v) { return cur[v]; });
+  state.restored = false;
+  saveDraft();
+  render();
+  resetIdle();
+}
+
+function toggleAge(value) {
+  if (state.screen !== "question" || STEPS[state.step].kind !== "contact") return;
+  state.answers.ageBand = state.answers.ageBand === value ? "" : value;
+  state.restored = false;
+  saveDraft();
+  render();
+  resetIdle();
+}
+
+function nextStep() {
+  var step = STEPS[state.step];
+  if (!step || state.step >= STEPS.length - 1) return;
+  syncFromDom();
+  clearTimeout(timers.advance);
+  if (step.kind === "multi" && !Array.isArray(state.answers.flavours)) state.answers.flavours = [];
+  if (step.kind === "text") state.answers.change = cleanText(state.answers.change, 600);
+  state.step += 1;
+  state.restored = false;
+  state.contactError = "";
+  saveDraft();
+  render();
+  scrollTop();
+  announce("Question " + (state.step + 1) + " of " + STEPS.length + ". " + stepTitle(STEPS[state.step]));
+  resetIdle();
+}
+
+function submit(mode) {
+  if (state.submitting) return;
+  var missing = requiredMissing();
+  if (missing) {
+    state.submitting = false;
+    state.step = STEPS.findIndex(function (s) { return s.id === missing; });
+    state.screen = "question";
+    state.contactError = "";
+    render();
+    scrollTop();
+    announce("Still need an answer. " + stepTitle(STEPS[state.step]));
+    resetIdle();
+    return;
+  }
+  state.submitting = true;
+  var record;
+  try {
+    record = buildRecord(mode);
+    var all = loadResponses();
+    all.push(record);
+    saveResponses(all);
+    var check = loadResponses();
+    if (!check.some(function (r) { return r.id === record.id; })) throw new Error("not stored");
+  } catch (err) {
+    state.submitting = false;
+    state.contactError = "Couldn't save on this device. Please tell the person with the iPad.";
+    if (state.screen !== "short") {
+      state.screen = "question";
+      state.step = STEPS.length - 1;
+    }
+    render();
+    announce(state.contactError);
+    return;
+  }
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  startThanks();
+}
+
+function submitShort() {
+  if (state.submitting) return;
+  syncShortNote();
+  state.submitting = true;
+  var record;
+  try {
+    record = buildRecord("short");
+    var all = loadResponses();
+    all.push(record);
+    saveResponses(all);
+    var check = loadResponses();
+    if (!check.some(function (r) { return r.id === record.id; })) throw new Error("not stored");
+  } catch (err) {
+    state.submitting = false;
+    state.contactError = "Couldn't save on this device. Please tell the person with the iPad.";
+    render();
+    announce(state.contactError);
+    return;
+  }
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  startThanks();
+}
+
+function syncFromDom() {
+  var email = document.getElementById("email");
+  var opt = document.getElementById("opt-in");
+  var change = document.getElementById("change");
+  if (email) state.answers.email = email.value;
+  if (opt) state.answers.emailOptIn = opt.checked;
+  if (change) state.answers.change = change.value;
+}
+
+function submitAll() {
+  syncFromDom();
+  var err = contactError();
+  if (err) {
+    state.contactError = err;
+    render();
+    announce(err);
+    return;
+  }
+  submit("full");
+}
+
+function submitScoresOnly() {
+  syncFromDom();
+  state.answers.email = "";
+  state.answers.emailOptIn = false;
+  state.answers.ageBand = "";
+  state.contactError = "";
+  submit("scores");
+}
+
+function startThanks() {
+  clearTimers();
+  clearDraft();
+  state.submitting = false;
+  state.modal = null;
+  state.contactError = "";
+  state.answers = {};
+  state.step = 0;
+  state.screen = "thanks";
+  state.thanksUntil = Date.now() + THANKS_MS;
+  try { sessionStorage.setItem(THANKS_KEY, String(state.thanksUntil)); } catch (err) { /* ignore */ }
+  render();
+  scrollTop();
+  announce("Thank you. This resets for the next person in a few seconds.");
+  armThanks();
+}
+
+function armThanks() {
+  clearTimeout(timers.thanks);
+  clearInterval(timers.thanksTick);
+  var delay = Math.max(0, state.thanksUntil - Date.now());
+  timers.thanks = setTimeout(goStart, delay);
+  timers.thanksTick = setInterval(function () {
+    var left = Math.max(0, Math.ceil((state.thanksUntil - Date.now()) / 1000));
+    document.querySelectorAll("[data-countdown]").forEach(function (el) {
+      el.textContent = String(left);
+    });
+    if (Date.now() >= state.thanksUntil) clearInterval(timers.thanksTick);
+  }, 200);
+}
+
+function openPin() {
+  if (state.screen === "pin" || state.screen === "admin") return;
+  clearTimeout(timers.advance);
+  clearTimeout(timers.idle);
+  clearTimeout(timers.thanks);
+  clearInterval(timers.thanksTick);
+  try { sessionStorage.removeItem(THANKS_KEY); } catch (err) { /* ignore */ }
+  state.returnScreen = state.screen === "thanks" ? "start" : state.screen;
+  state.screen = "pin";
+  state.pin = "";
+  state.pinError = "";
+  tapTimes = [];
+  render();
+  scrollTop();
+  announce("Enter the PIN.");
+}
+
+function closePin() {
+  clearInterval(timers.lockTick);
+  state.pin = "";
+  state.pinError = "";
+  if (state.returnScreen === "question") {
+    state.screen = "question";
+    render();
+    scrollTop();
+    resetIdle();
+    return;
+  }
+  goStart();
+}
+
+function openAdmin() {
+  clearTimers();
+  state.screen = "admin";
+  state.pin = "";
+  state.pinError = "";
+  state.modal = null;
+  render();
+  scrollTop();
+  announce("Kitchen notes. " + loadResponses().length + " responses on this device.");
+}
+
+function closeAdmin() {
+  state.modal = null;
+  goStart();
+}
+
+function pressDigit(d) {
+  d = String(d);
+  if (!/^\d$/.test(d)) return;
+  if (Date.now() < state.pinLockedUntil) return;
+  if (state.screen !== "pin") return;
+  if (state.pin.length >= 4) return;
+  state.pin += d;
+  state.pinError = "";
+  if (state.pin.length === 4) {
+    if (state.pin === PIN) {
+      state.pinFails = 0;
+      openAdmin();
+      return;
+    }
+    state.pinFails += 1;
+    state.pin = "";
+    state.shake = true;
+    if (state.pinFails >= 4) {
+      state.pinLockedUntil = Date.now() + PIN_LOCK_MS;
+      state.pinError = "locked";
+      startLockTicker();
+    } else {
+      state.pinError = "Not quite.";
+    }
+  }
+  render();
+}
+
+function backspacePin() {
+  if (Date.now() < state.pinLockedUntil) return;
+  if (state.screen !== "pin") return;
+  state.pin = state.pin.slice(0, -1);
+  state.pinError = "";
+  render();
+}
+
+function startLockTicker() {
+  clearInterval(timers.lockTick);
+  timers.lockTick = setInterval(function () {
+    if (state.screen !== "pin") {
+      clearInterval(timers.lockTick);
+      return;
+    }
+    if (Date.now() >= state.pinLockedUntil) {
+      clearInterval(timers.lockTick);
+      state.pinLockedUntil = 0;
+      state.pinFails = 0;
+      state.pinError = "";
+      render();
+      return;
+    }
+    var el = document.querySelector("[data-pin-error]");
+    if (el) {
+      var s = Math.ceil((state.pinLockedUntil - Date.now()) / 1000);
+      el.textContent = "Too many tries. Wait " + s + "s.";
+    }
+  }, 250);
+}
+
+function pinMessage() {
+  if (Date.now() < state.pinLockedUntil) {
+    var s = Math.ceil((state.pinLockedUntil - Date.now()) / 1000);
+    return "Too many tries. Wait " + s + "s.";
+  }
+  return state.pinError === "locked" ? "" : (state.pinError || "");
+}
+
+function downloadCsv(csv, filename) {
+  var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
+  toast("CSV downloaded.");
+}
+
+async function exportCsv() {
+  if (exporting) return;
+  exporting = true;
+  try {
+    var responses = loadResponses();
+    var csv = buildCsv(responses);
+    var filename = "naughty-dates-feedback-" + fileStamp() + ".csv";
+    var file = new File([csv], filename, { type: "text/csv" });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "Naughty Dates feedback" });
+        toast("Opening the share sheet.");
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+    downloadCsv(csv, filename);
+  } catch (err) {
+    toast("Couldn't export. Try Copy JSON.");
+  } finally {
+    exporting = false;
+  }
+}
+
+async function copyJson() {
+  if (copying) return;
+  copying = true;
+  try {
+    var text = JSON.stringify(loadResponses(), null, 2);
+    var copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (err) { copied = false; }
+    if (copied) {
+      toast("Copied " + loadResponses().length + " responses as JSON.");
+      return;
+    }
+    state.jsonText = text;
+    state.modal = "json";
+    render();
+  } finally {
+    copying = false;
+  }
+}
+
+function selectJson() {
+  var ta = document.getElementById("json-fallback");
+  if (!ta) return;
+  ta.focus();
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+  toast(ok ? "Copied JSON." : "Select the text and copy it.");
+}
+
+function clearAll() {
+  var typed = document.getElementById("delete-confirm");
+  if (!typed || typed.value !== "DELETE") return;
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY + ".backup");
+  } catch (err) {
+    noteStorageFailure();
+  }
+  clearDraft();
+  state.modal = null;
+  if (probeStorage()) {
+    state.storageWarning = "";
+    storageBroken = false;
+  }
+  render();
+  toast(state.storageWarning ? "Couldn't clear saved answers." : "All responses deleted.");
+}
+
+function renderStart() {
+  return ''
+    + '<section class="screen attract" data-screen="start">'
+    + '<div class="lockup" data-secret>'
+    + logoImg()
+    + '<p class="wordmark"><em>Naughty</em> Dates</p>'
+    + '</div>'
+    + '<h1 class="attract-title">Tried a Naughty Date? What did you think?</h1>'
+    + '<div class="thumbs">'
+    + '<button type="button" class="thumb" data-action="up" aria-label="Thumbs up, loved it"><span class="thumb-icon" aria-hidden="true">👍</span><b>Loved it</b></button>'
+    + '<button type="button" class="thumb" data-action="down" aria-label="Thumbs down, not for me"><span class="thumb-icon" aria-hidden="true">👎</span><b>Not for me</b></button>'
+    + '</div>'
+    + '<p class="foot">A minute if you loved it. Two taps if you didn\'t.</p>'
+    + '<p class="fine">Contains peanuts.</p>'
+    + '</section>';
+}
+
+function renderShort() {
+  var backBtn = '<button type="button" class="icon-btn" data-action="back" aria-label="Back"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  var selected = {};
+  knownPutOff(state.answers.putOff).forEach(function (v) { selected[v] = true; });
+  var n = Object.keys(selected).length;
+  var banner = state.restored
+    ? '<div class="banner">Still your tasting? Your taps were restored. <button type="button" data-action="restart">Start over</button></div>'
+    : "";
+  var err = state.contactError
+    ? '<p class="alert" role="alert">' + esc(state.contactError) + '</p>'
+    : "";
+  var body = "";
+  var actions = "";
+  if (state.shortStep === 0) {
+    var chips = PUT_OFF.map(function (option) {
+      var on = !!selected[option.value];
+      return '<button type="button" class="chip' + (on ? " is-selected" : "") + '" data-action="putoff" data-value="' + esc(option.value) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(option.label) + '</button>';
+    }).join("");
+    body = '<h1 class="q" id="q-title">What put you off?</h1>'
+      + '<p class="hint">Pick any that apply.</p>'
+      + '<div class="chips" role="group" aria-labelledby="q-title">' + chips + '</div>';
+    actions = '<button type="button" class="primary" data-action="short-next">' + (n ? "Continue with " + n : "Continue") + '</button>'
+      + '<button type="button" class="text-btn" data-action="more">Tell us more</button>';
+  } else {
+    body = '<h1 class="q" id="q-title">Anything else?</h1>'
+      + '<p class="hint">Optional.</p>'
+      + '<label class="field" for="put-off-note">Your note</label>'
+      + '<textarea id="put-off-note" maxlength="600" placeholder="Tell us what didn\'t work…">' + esc(state.answers.putOffNote || "") + '</textarea>'
+      + err;
+    actions = '<button type="button" class="primary" data-action="short-done">That\'s all</button>'
+      + '<button type="button" class="secondary" data-action="more">Tell us more</button>';
+  }
+  return ''
+    + '<section class="screen" data-screen="short" data-question="' + (state.shortStep === 0 ? "putOff" : "putOffNote") + '">'
+    + '<div class="top">' + backBtn
+    + '<div class="brand" data-secret>' + miniMark() + '<span>Naughty Dates</span></div>'
+    + '<span class="step-no">' + (state.shortStep + 1) + ' / 2</span></div>'
+    + '<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="' + (state.shortStep + 1) + '" aria-label="Question ' + (state.shortStep + 1) + ' of 2"><span style="width:' + ((state.shortStep + 1) * 50) + '%"></span></div>'
+    + banner
+    + body
+    + '<div class="actions">' + actions
+    + '<button type="button" class="text-btn" data-action="restart">Start over</button></div>'
+    + modalHtml()
+    + '</section>';
+}
+
+function renderQuestion() {
+  var step = STEPS[state.step];
+  var title = stepTitle(step);
+  var headingClass = title.length > 70 ? "q long" : "q";
+  var pct = ((state.step + 1) / STEPS.length) * 100;
+  var backBtn = state.step > 0
+    ? '<button type="button" class="icon-btn" data-action="back" aria-label="Previous question"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+    : '<span class="icon-spacer"></span>';
+  var banner = state.restored
+    ? '<div class="banner">Still your tasting? Your taps were restored. <button type="button" data-action="restart">Start over</button></div>'
+    : "";
+  return ''
+    + '<section class="screen" data-screen="question" data-question="' + esc(step.id) + '">'
+    + '<div class="top">' + backBtn
+    + '<div class="brand" data-secret>' + miniMark() + '<span>Naughty Dates</span></div>'
+    + '<span class="step-no">' + (state.step + 1) + ' / ' + STEPS.length + '</span></div>'
+    + '<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="' + STEPS.length + '" aria-valuenow="' + (state.step + 1) + '" aria-label="Question ' + (state.step + 1) + ' of ' + STEPS.length + '"><span style="width:' + pct + '%"></span></div>'
+    + banner
+    + '<h1 class="' + headingClass + '" id="q-title">' + esc(title) + '</h1>'
+    + (step.hint ? '<p class="hint">' + esc(step.hint) + '</p>' : '')
+    + renderStepBody(step)
+    + '<div class="actions">' + renderStepActions(step) + '</div>'
+    + modalHtml()
+    + '</section>';
+}
+
+function renderStepBody(step) {
+  if (step.kind === "rating") return ratingHtml(step);
+  if (step.kind === "single") return singleHtml(step);
+  if (step.kind === "multi") return multiHtml(step);
+  if (step.kind === "text") return textHtml();
+  if (step.kind === "contact") return contactHtml();
+  return "";
+}
+
+function renderStepActions(step) {
+  if (step.kind === "multi") {
+    var n = knownFlavours(state.answers.flavours).length;
+    var label = n ? "Continue with " + n : "Continue";
+    return '<button type="button" class="primary" data-action="next">' + label + '</button>'
+      + '<button type="button" class="text-btn" data-action="restart">Start over</button>';
+  }
+  if (step.kind === "text") {
+    var has = cleanText(state.answers.change, 600).length > 0;
+    return '<button type="button" class="primary" id="next" data-action="next">' + (has ? "Continue" : "Skip") + '</button>'
+      + '<button type="button" class="text-btn" data-action="restart">Start over</button>';
+  }
+  if (step.kind === "contact") {
+    return '<button type="button" class="text-btn" data-action="restart">Start over</button>';
+  }
+  return '<button type="button" class="text-btn" data-action="restart">Start over</button>';
+}
+
+function ratingHtml(step) {
+  var selected = Number(state.answers[step.id]);
+  var buttons = [1, 2, 3, 4, 5].map(function (n) {
+    var on = selected === n;
+    return '<button type="button" class="rate' + (on ? " is-selected" : "") + '" data-action="rating" data-value="' + n + '" role="radio" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + n + ' of 5, ' + esc(step.labels[n - 1]) + '">' + n + '</button>';
+  }).join("");
+  var caption = selected >= 1 && selected <= 5 ? step.labels[selected - 1] : "Tap a score";
+  return '<div class="scale" role="radiogroup" aria-labelledby="q-title">' + buttons + '</div>'
+    + '<div class="scale-ends"><span>' + esc(step.low) + '</span><span>' + esc(step.high) + '</span></div>'
+    + '<p class="scale-now">' + esc(caption) + '</p>';
+}
+
+function singleHtml(step) {
+  var current = state.answers[step.id];
+  if (step.layout === "chips") {
+    var chips = step.options.map(function (option) {
+      var on = current === option.value;
+      return '<button type="button" class="chip' + (on ? " is-selected" : "") + '" data-action="choice" data-value="' + esc(option.value) + '" role="radio" aria-checked="' + (on ? "true" : "false") + '">' + esc(option.label) + '</button>';
+    }).join("");
+    return '<div class="chips" role="radiogroup" aria-labelledby="q-title">' + chips + '</div>';
+  }
+  var buttons = step.options.map(function (option) {
+    var on = current === option.value;
+    return '<button type="button" class="choice' + (on ? " is-selected" : "") + '" data-action="choice" data-value="' + esc(option.value) + '" role="radio" aria-checked="' + (on ? "true" : "false") + '"><span>' + esc(option.label) + '</span><span class="tick" aria-hidden="true">' + (on ? "✓" : "") + '</span></button>';
+  }).join("");
+  return '<div role="radiogroup" aria-labelledby="q-title">' + buttons + '</div>';
+}
+
+function multiHtml(step) {
+  var selected = {};
+  knownFlavours(state.answers.flavours).forEach(function (v) { selected[v] = true; });
+  var chips = step.options.map(function (option) {
+    var on = !!selected[option.value];
+    return '<button type="button" class="chip' + (on ? " is-selected" : "") + '" data-action="flavour" data-value="' + esc(option.value) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(option.label) + '</button>';
+  }).join("");
+  return '<div class="chips" role="group" aria-labelledby="q-title">' + chips + '</div>';
+}
+
+function textHtml() {
+  return '<label class="field" for="change">Your note</label>'
+    + '<textarea id="change" maxlength="600" placeholder="A little less sweet, more salt, a smaller bite…" autocapitalize="sentences">' + esc(state.answers.change || "") + '</textarea>';
+}
+
+function contactHtml() {
+  var err = state.contactError
+    ? '<p class="alert" data-contact-error role="alert">' + esc(state.contactError) + '</p>'
+    : "";
+  var ages = AGE_OPTIONS.map(function (option) {
+    var on = state.answers.ageBand === option.value;
+    return '<button type="button" class="chip' + (on ? " is-selected" : "") + '" data-action="age" data-value="' + esc(option.value) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(option.label) + '</button>';
+  }).join("");
+  return ''
+    + '<p class="field" id="age-label">Age band (optional)</p>'
+    + '<div class="chips" role="group" aria-labelledby="age-label">' + ages + '</div>'
+    + '<form id="contact-form" autocomplete="off" novalidate>'
+    + '<label class="field" for="email">Email</label>'
+    + '<input id="email" name="nd_email" type="email" maxlength="120" inputmode="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="you@email.com" value="' + esc(state.answers.email || "") + '" aria-invalid="' + (state.contactError ? "true" : "false") + '">'
+    + '<label class="optin"><input id="opt-in" type="checkbox"' + (state.answers.emailOptIn ? " checked" : "") + '><span>Yes, I\'m happy for Naughty Dates to email me about the launch</span></label>'
+    + '<p class="fineprint">We only save an email when that box is ticked. It stays on this device until the founders export it. Nothing is sent by itself.</p>'
+    + err
+    + '<button class="primary" type="submit">Done</button>'
+    + '<button class="text-btn" type="button" data-action="skip-contact">Skip this page</button>'
+    + '</form>';
+}
+
+function renderThanks() {
+  var leftMs = Math.max(0, state.thanksUntil - Date.now());
+  var elapsed = Math.max(0, (THANKS_MS - leftMs) / 1000);
+  var left = Math.min(5, Math.max(0, Math.ceil(leftMs / 1000)));
+  return ''
+    + '<section class="screen thanks" data-screen="thanks">'
+    + '<div class="lockup" data-secret>' + logoImg() + '</div>'
+    + '<p class="kicker">Sample noted</p>'
+    + '<h1>Thank you.</h1>'
+    + '<p class="lead">That was properly useful. We\'ll take it to the kitchen.</p>'
+    + '<div class="count-wrap">'
+    + '<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" cx="60" cy="60" r="52" style="animation-delay:-' + elapsed.toFixed(3) + 's"/></svg>'
+    + '<div class="count-num" data-countdown>' + left + '</div></div>'
+    + '<p class="foot">Passing this to the next person.</p>'
+    + '<div class="actions"><button type="button" class="primary" data-action="thanks-now">I\'m the next person</button></div>'
+    + '</section>';
+}
+
+function renderPin() {
+  var locked = Date.now() < state.pinLockedUntil;
+  var shake = state.shake;
+  state.shake = false;
+  var dots = [0, 1, 2, 3].map(function (i) {
+    return '<span class="' + (i < state.pin.length ? "on" : "") + '"></span>';
+  }).join("");
+  function key(label, action, value, aria) {
+    return '<button type="button" class="key" data-action="' + action + '"'
+      + (value != null ? ' data-value="' + value + '"' : '')
+      + (aria ? ' aria-label="' + aria + '"' : '')
+      + (locked ? " disabled" : "")
+      + '>' + label + '</button>';
+  }
+  var keys = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) {
+    return key(String(n), "digit", n, "PIN digit " + n);
+  }).join("");
+  return ''
+    + '<section class="screen pin-screen" data-screen="pin">'
+    + '<p class="kicker">Locked</p>'
+    + '<h1>Enter PIN</h1>'
+    + '<div class="dots' + (shake ? " shake" : "") + '" data-dots>' + dots + '</div>'
+    + '<p class="pin-msg" data-pin-error role="status">' + esc(pinMessage()) + '</p>'
+    + '<div class="pad">' + keys + '<span></span>' + key("0", "digit", "0", "PIN digit 0") + key("⌫", "backspace", null, "Delete") + '</div>'
+    + '<button type="button" class="text-btn" data-action="pin-cancel">Cancel</button>'
+    + '</section>';
+}
+
+function distRows(rows, base) {
+  var max = rows.reduce(function (m, r) { return Math.max(m, r.count); }, 0);
+  return rows.map(function (r) {
+    var pct = base ? Math.round((r.count / base) * 100) : 0;
+    var hot = r.count === max && max > 0;
+    return '<div class="dist" data-value="' + esc(r.value) + '" data-count="' + r.count + '">'
+      + '<span class="dist-label">' + esc(r.label) + '</span>'
+      + '<span class="dist-n">' + r.count + '<small>' + pct + '%</small></span>'
+      + '<span class="track"><span class="fill' + (hot ? " hot" : "") + '" style="width:' + pct + '%"></span></span>'
+      + '</div>';
+  }).join("");
+}
+
+function summaryCard(id, title, extra, rows, base, note) {
+  return '<section class="qcard" data-summary="' + esc(id) + '">'
+    + '<h3>' + esc(title) + '</h3>'
+    + (extra || "")
+    + (note ? '<p class="note">' + esc(note) + '</p>' : "")
+    + (base ? distRows(rows, base) : '<p class="note">No answers yet.</p>')
+    + '</section>';
+}
+
+function renderAdmin() {
+  var responses = loadResponses().slice().sort(function (a, b) {
+    return String(a.submittedAt).localeCompare(String(b.submittedAt));
+  });
+  var n = responses.length;
+  var overall = mean(ratingNums(responses, "overall"));
+  var chocolate = mean(ratingNums(responses, "chocolate"));
+  var texture = mean(ratingNums(responses, "texture"));
+  var buyNums = responses.map(function (r) { return BUY_SCORE[r.wouldBuy]; }).filter(function (v) { return v != null; });
+  var buyIntent = mean(buyNums);
+  var buyAnswered = responses.filter(function (r) { return r.wouldBuy; });
+  var yes = buyAnswered.filter(function (r) { return r.wouldBuy === "definitely" || r.wouldBuy === "probably"; }).length;
+  var buyPct = buyAnswered.length ? Math.round((yes / buyAnswered.length) * 100) + "%" : "—";
+  var cafeAnswered = responses.filter(function (r) { return r.cafeBuy; });
+  var cafeYes = cafeAnswered.filter(isCafeYes).length;
+  var cafePct = cafeAnswered.length ? Math.round((cafeYes / cafeAnswered.length) * 100) + "%" : "—";
+  var cheapMedian = medianPriceLabel(responses.map(function (r) { return r.tooCheap; }));
+  var dearMedian = medianPriceLabel(responses.map(function (r) { return r.tooExpensive; }));
+  var mismatched = responses.filter(function (r) {
+    var low = priceNumber(r.tooCheap);
+    var high = priceNumber(r.tooExpensive);
+    return low != null && high != null && low > high;
+  }).length;
+  var times = responses.map(function (r) { return new Date(r.submittedAt).getTime(); }).filter(function (t) { return !Number.isNaN(t); });
+  var range = "";
+  if (times.length) {
+    range = formatWhen(new Date(Math.min.apply(null, times)).toISOString()) + " – " + formatWhen(new Date(Math.max.apply(null, times)).toISOString());
+  }
+  var cards = STEPS.filter(function (s) { return s.kind === "rating" || s.kind === "single" || s.kind === "multi"; }).map(function (step) {
+    if (step.kind === "rating") {
+      var nums = ratingNums(responses, step.id);
+      var rows = step.labels.map(function (label, i) {
+        return {
+          label: (i + 1) + " · " + label,
+          value: String(i + 1),
+          count: responses.filter(function (r) { return Number(r[step.id]) === i + 1; }).length
+        };
+      });
+      var avg = mean(nums);
+      var avgHtml = avg == null ? "" : '<p class="avg" data-avg="' + formatMean(avg) + '">Average ' + formatMean(avg) + ' / 5</p>';
+      return summaryCard(step.id, step.title, avgHtml, rows, n, "");
+    }
+    if (step.kind === "single") {
+      var singleRows = step.options.map(function (o) {
+        return {
+          label: o.label,
+          value: o.value,
+          count: responses.filter(function (r) { return r[step.id] === o.value; }).length
+        };
+      });
+      var extra = "";
+      var note = "";
+      if (step.id === "wouldBuy") {
+        extra = '<p class="avg" data-avg="' + (buyIntent == null ? "" : formatMean(buyIntent)) + '">Average ' + formatMean(buyIntent) + ' / 5</p>';
+        note = "Definitely is 5, No is 1. Would buy in the summary counts Definitely and Probably.";
+      }
+      if (step.id === "cafeBuy") {
+        note = "Each person saw one price, picked at random from the test list. Yes at the till counts Yes definitely and Probably.";
+      }
+      if (step.id === "tooCheap") {
+        extra = '<p class="avg" data-median="' + esc(cheapMedian) + '">Median ' + esc(cheapMedian) + '</p>';
+        note = "£6+ is the top of the scale.";
+      }
+      if (step.id === "tooExpensive") {
+        extra = '<p class="avg" data-median="' + esc(dearMedian) + '">Median ' + esc(dearMedian) + '</p>';
+        note = mismatched
+          ? mismatched + " put a too-cheap price above their too-expensive price. £6+ is the top of the scale."
+          : "£6+ is the top of the scale.";
+      }
+      return summaryCard(step.id, step.title, extra, singleRows, n, note);
+    }
+    var flavourRows = step.options.map(function (o) {
+      return {
+        label: o.label,
+        value: o.value,
+        count: responses.filter(function (r) {
+          return Array.isArray(r.flavours) && r.flavours.indexOf(o.value) !== -1;
+        }).length
+      };
+    });
+    flavourRows.push({
+      label: "Didn't pick any",
+      value: "none",
+      count: responses.filter(function (r) { return !Array.isArray(r.flavours) || r.flavours.length === 0; }).length
+    });
+    return summaryCard(step.id, step.title, "", flavourRows, n, "People can pick more than one. Percents are of everyone who answered.");
+  }).join("");
+
+  var ageRows = AGE_OPTIONS.map(function (o) {
+    return {
+      label: o.label,
+      value: o.value,
+      count: responses.filter(function (r) { return r.ageBand === o.value; }).length
+    };
+  });
+  var ageAnswered = ageRows.reduce(function (sum, r) { return sum + r.count; }, 0);
+  var ageNote = n && ageAnswered !== n ? (ageAnswered + " of " + n + " answered.") : "";
+  var ageCard = summaryCard("ageBand", "Age band", "", ageRows, n, ageNote);
+
+  var comments = [];
+  responses.forEach(function (r) {
+    if (String(r.putOffNote || "").trim()) {
+      comments.push({ text: String(r.putOffNote).trim(), when: r.submittedAt, tag: "What put them off" });
+    }
+    if (String(r.change || "").trim()) {
+      comments.push({ text: String(r.change).trim(), when: r.submittedAt, tag: optionLabel("overall", r.overall) || "Note" });
+    }
+  });
+  comments.reverse();
+  var commentHtml = comments.length
+    ? comments.map(function (note) {
+      return '<article class="comment" data-comment><p>' + esc(note.text) + '</p><p class="meta">'
+        + esc(formatWhen(note.when)) + " · " + esc(note.tag) + '</p></article>';
+    }).join("")
+    : '<p class="note">No written comments yet.</p>';
+
+  var emails = responses.filter(function (r) { return r.emailOptIn && r.email; });
+  var emailHtml = emails.length
+    ? '<ul class="emails">' + emails.map(function (r) {
+      return '<li>' + esc(r.email) + '</li>';
+    }).join("") + '</ul>'
+    : '<p class="note">No launch emails yet.</p>';
+  var priceList = CAFE_TEST_PRICES.map(formatPounds).join(", ");
+  var cafeBits = CAFE_TEST_PRICES.map(function (price) {
+    var shown = responses.filter(function (r) { return Number(r.cafePriceShown) === Number(price); });
+    var yesCount = shown.filter(isCafeYes).length;
+    var pct = shown.length ? Math.round((yesCount / shown.length) * 100) : 0;
+    var countLabel = shown.length ? yesCount + "/" + shown.length : "—";
+    return '<div class="dist" data-price="' + price + '" data-shown="' + shown.length + '" data-yes="' + yesCount + '">'
+      + '<span class="dist-label">' + esc(formatPounds(price)) + '</span>'
+      + '<span class="dist-n">' + countLabel + '<small>' + pct + '%</small></span>'
+      + '<span class="track"><span class="fill' + (shown.length && pct >= 50 ? " hot" : "") + '" style="width:' + pct + '%"></span></span>'
+      + '</div>';
+  }).join("");
+  var upCount = responses.filter(function (r) { return r.firstImpression === "up"; }).length;
+  var downCount = responses.filter(function (r) { return r.firstImpression === "down"; }).length;
+  var impressionRows = [
+    { label: "Loved it", value: "up", count: upCount },
+    { label: "Not for me", value: "down", count: downCount }
+  ];
+  var putRows = PUT_OFF.map(function (o) {
+    return {
+      label: o.label,
+      value: o.value,
+      count: responses.filter(function (r) {
+        return r.firstImpression === "down" && Array.isArray(r.putOff) && r.putOff.indexOf(o.value) !== -1;
+      }).length
+    };
+  });
+  putRows.push({
+    label: "Didn't pick any",
+    value: "none",
+    count: responses.filter(function (r) {
+      return r.firstImpression === "down" && (!Array.isArray(r.putOff) || r.putOff.length === 0);
+    }).length
+  });
+  var impressionCard = summaryCard("firstImpression", "Tried a Naughty Date?", "", impressionRows, upCount + downCount, "The first tap on the stall screen.");
+  var putCard = summaryCard("putOff", "What put them off", "", putRows, downCount, "From thumbs down. People can pick more than one.");
+  var cafeCard = '<section class="qcard" data-summary="cafePrices">'
+    + '<h3>At the café till</h3>'
+    + '<p class="note">One piece, next to the till. Each person saw one of ' + esc(priceList) + '. Yes means Yes definitely or Probably.</p>'
+    + (n ? cafeBits : '<p class="note">No answers yet.</p>')
+    + '<p class="avg" data-median-cheap="' + esc(cheapMedian) + '" data-median-dear="' + esc(dearMedian) + '">Too cheap to trust ' + esc(cheapMedian) + ' · Too expensive ' + esc(dearMedian) + '</p>'
+    + '<p class="note">Those two are the medians for one piece. £6+ is the top chip.</p>'
+    + '</section>';
+
+  var warning = state.storageWarning ? '<p class="alert" role="alert">' + esc(state.storageWarning) + '</p>' : "";
+
+  return ''
+    + '<section class="screen admin" data-screen="admin" data-count="' + n + '">'
+    + '<div class="top"><button type="button" class="icon-btn" data-action="admin-close" aria-label="Back to kiosk">✕</button>'
+    + '<div class="brand">' + miniMark() + '<span>Naughty Dates</span></div>'
+    + '<span class="step-no">' + n + '</span></div>'
+    + '<h1 class="admin-title">Kitchen notes</h1>'
+    + '<p class="hint">Everyone who tried one, on this device.' + (range ? " " + esc(range) + "." : "") + '</p>'
+    + warning
+    + '<div class="hero"><p class="kicker on-dark">On this device</p><div class="hero-grid">'
+    + '<div class="stat"><b data-stat="count">' + n + '</b><span>Responses</span></div>'
+    + '<div class="stat"><b data-stat="overall">' + formatMean(overall) + '</b><span>Average liking</span></div>'
+    + '<div class="stat"><b data-stat="buy">' + buyPct + '</b><span>Would buy</span></div>'
+    + '<div class="stat"><b data-stat="cafe">' + cafePct + '</b><span>Yes at the till</span></div>'
+    + '</div><p class="hero-note"><span>Chocolate ' + formatMean(chocolate) + '</span><span>Texture ' + formatMean(texture) + '</span><span>Buy intent ' + formatMean(buyIntent) + '/5</span></p></div>'
+    + impressionCard
+    + putCard
+    + cafeCard
+    + '<div class="actions">'
+    + '<button type="button" class="primary" data-action="export">Export CSV</button>'
+    + '<button type="button" class="secondary" data-action="copy">Copy JSON</button>'
+    + '<button type="button" class="danger" data-action="clear">Clear all data</button>'
+    + '</div>'
+    + cards
+    + ageCard
+    + '<section class="qcard" data-summary="change"><h3>What they\'d change</h3>' + commentHtml + '</section>'
+    + '<section class="qcard" data-summary="emails"><h3>Launch emails (' + emails.length + ')</h3>'
+    + '<p class="note">Only people who ticked the box. Export the CSV to take this list with you. Nothing here is emailed on its own.</p>'
+    + emailHtml + '</section>'
+    + '<div class="actions"><button type="button" class="secondary" data-action="admin-close">Back to kiosk</button></div>'
+    + modalHtml()
+    + '</section>';
+}
+
+function modalHtml() {
+  if (state.modal === "restart") {
+    return '<dialog id="modal"><div class="sheet"><h3>Start over?</h3><p>This throws away the answers on screen. Saved responses from other people stay.</p>'
+      + '<button type="button" class="primary" data-action="close-modal">Keep going</button>'
+      + '<button type="button" class="danger" data-action="confirm-restart">Start over</button></div></dialog>';
+  }
+  if (state.modal === "clear") {
+    var nClear = loadResponses().length;
+    return '<dialog id="modal"><div class="sheet"><h3>Delete all feedback?</h3><p>This removes ' + nClear + ' response' + (nClear === 1 ? "" : "s") + ' from this device. It cannot be undone. Export a CSV first if you want to keep them.</p>'
+      + '<button type="button" class="primary" data-action="close-modal">Keep them</button>'
+      + '<button type="button" class="danger" data-action="clear-step2">Continue</button></div></dialog>';
+  }
+  if (state.modal === "clear-type") {
+    return '<dialog id="modal"><div class="sheet"><h3>Type DELETE to confirm</h3><p>Nothing is removed until the word matches.</p>'
+      + '<label class="field" for="delete-confirm">Confirmation</label>'
+      + '<input id="delete-confirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">'
+      + '<button type="button" class="danger" id="confirm-clear" data-action="confirm-clear" disabled>Delete everything</button>'
+      + '<button type="button" class="primary" data-action="close-modal">Keep them</button></div></dialog>';
+  }
+  if (state.modal === "json") {
+    return '<dialog id="modal"><div class="sheet"><h3>Copy JSON</h3><p>Select the text if it didn\'t copy automatically.</p>'
+      + '<textarea id="json-fallback" readonly>' + esc(state.jsonText) + '</textarea>'
+      + '<button type="button" class="primary" data-action="select-json">Select all</button>'
+      + '<button type="button" class="text-btn" data-action="close-modal">Close</button></div></dialog>';
+  }
+  return "";
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var html = "";
+  if (state.screen === "start") html = renderStart();
+  else if (state.screen === "short") html = renderShort();
+  else if (state.screen === "question") html = renderQuestion();
+  else if (state.screen === "thanks") html = renderThanks();
+  else if (state.screen === "pin") html = renderPin();
+  else if (state.screen === "admin") html = renderAdmin();
+  app.innerHTML = html;
+  var dialog = document.getElementById("modal");
+  if (dialog) {
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    dialog.addEventListener("cancel", function (ev) {
+      ev.preventDefault();
+      state.modal = null;
+      render();
+    });
+    dialog.addEventListener("click", function (ev) {
+      if (ev.target === dialog) {
+        state.modal = null;
+        render();
+      }
+    });
+  }
+  if (state.screen === "pin" && Date.now() < state.pinLockedUntil) startLockTicker();
+  syncStorageFlag();
+}
+
+function boot() {
+  clearTimers();
+  state.modal = null;
+  state.pin = "";
+  state.contactError = "";
+  state.submitting = false;
+  probeStorage();
+  var draft = loadDraft();
+  var thanksUntil = 0;
+  try { thanksUntil = Number(sessionStorage.getItem(THANKS_KEY) || 0); } catch (err) { thanksUntil = 0; }
+  if (draft && draftHasProgress(draft)) {
+    state.answers = draft.answers;
+    state.restored = true;
+    if (draft.screen === "short") {
+      state.screen = "short";
+      state.shortStep = draft.shortStep || 0;
+      render();
+      scrollTop();
+      announce("Welcome back.");
+      resetIdle();
+      return;
+    }
+    state.screen = "question";
+    state.step = draft.step;
+    render();
+    scrollTop();
+    ensureCafePrice();
+    announce("Welcome back. Question " + (state.step + 1) + " of " + STEPS.length + ". " + stepTitle(STEPS[state.step]));
+    resetIdle();
+    return;
+  }
+  clearDraft();
+  if (thanksUntil > Date.now() + 400) {
+    state.screen = "thanks";
+    state.thanksUntil = thanksUntil;
+    state.answers = {};
+    state.step = 0;
+    render();
+    scrollTop();
+    armThanks();
+    return;
+  }
+  try { sessionStorage.removeItem(THANKS_KEY); } catch (err) { /* ignore */ }
+  state.screen = "start";
+  state.step = 0;
+  state.answers = {};
+  state.restored = false;
+  render();
+}
+
+function cancelPress() {
+  clearTimeout(timers.press);
+  press = null;
+  document.querySelectorAll(".is-holding").forEach(function (el) { el.classList.remove("is-holding"); });
+}
+
+function onSecretDown(e) {
+  resetIdle();
+  var secret = e.target.closest && e.target.closest("[data-secret]");
+  if (!secret) return;
+  if (state.screen === "pin" || state.screen === "admin") return;
+  press = { x: e.clientX || 0, y: e.clientY || 0, ready: false, el: secret };
+  clearTimeout(timers.press);
+  timers.press = setTimeout(function () {
+    if (!press) return;
+    press.ready = true;
+    if (press.el) press.el.classList.add("is-holding");
+  }, LONG_PRESS_MS);
+}
+
+function onSecretMove(e) {
+  if (!press) return;
+  var dx = (e.clientX || 0) - press.x;
+  var dy = (e.clientY || 0) - press.y;
+  if (dx * dx + dy * dy > 16 * 16) cancelPress();
+}
+
+function onSecretUp(e) {
+  if (!press) return;
+  var ready = press.ready;
+  var secret = e.target.closest && e.target.closest("[data-secret]");
+  cancelPress();
+  if (state.screen === "pin" || state.screen === "admin") return;
+  var tapsReached = false;
+  if (!ready && secret) {
+    var now = Date.now();
+    tapTimes = tapTimes.filter(function (t) { return now - t < TAP_WINDOW_MS; });
+    tapTimes.push(now);
+    if (tapTimes.length >= 5) {
+      tapTimes = [];
+      tapsReached = true;
+    }
+  }
+  if (ready || tapsReached) {
+    // Let this press's click land on the logo before the PIN pad opens.
+    setTimeout(openPin, 0);
+  }
+}
+
+document.addEventListener("pointerdown", onSecretDown);
+document.addEventListener("pointermove", onSecretMove);
+document.addEventListener("pointerup", onSecretUp);
+document.addEventListener("pointercancel", cancelPress);
+document.addEventListener("contextmenu", function (e) {
+  if (e.target.closest && e.target.closest("[data-secret]")) e.preventDefault();
+});
+
+document.addEventListener("click", function (e) {
+  var el = e.target.closest && e.target.closest("[data-action]");
+  if (!el) return;
+  var action = el.dataset.action;
+  var value = el.dataset.value;
+  if (action === "up") thumbsUp();
+  else if (action === "down") thumbsDown();
+  else if (action === "putoff") togglePutOff(value);
+  else if (action === "short-next") shortNext();
+  else if (action === "short-done") submitShort();
+  else if (action === "more") tellUsMore();
+  else if (action === "back") back();
+  else if (action === "restart") requestRestart();
+  else if (action === "confirm-restart") goStart();
+  else if (action === "choice") choose(STEPS[state.step], value);
+  else if (action === "rating") choose(STEPS[state.step], Number(value));
+  else if (action === "flavour") toggleFlavour(value);
+  else if (action === "age") toggleAge(value);
+  else if (action === "next") nextStep();
+  else if (action === "skip-contact") submitScoresOnly();
+  else if (action === "thanks-now") goStart();
+  else if (action === "digit") pressDigit(value);
+  else if (action === "backspace") backspacePin();
+  else if (action === "pin-cancel") closePin();
+  else if (action === "export") exportCsv();
+  else if (action === "copy") copyJson();
+  else if (action === "clear") { state.modal = "clear"; render(); }
+  else if (action === "clear-step2") { state.modal = "clear-type"; render(); }
+  else if (action === "confirm-clear") clearAll();
+  else if (action === "close-modal") { state.modal = null; render(); }
+  else if (action === "select-json") selectJson();
+  else if (action === "admin-close") closeAdmin();
+});
+
+document.addEventListener("submit", function (e) {
+  if (e.target && e.target.id === "contact-form") {
+    e.preventDefault();
+    submitAll();
+  }
+});
+
+document.addEventListener("input", function (e) {
+  var t = e.target;
+  if (!t) return;
+  if (t.id === "email") {
+    state.answers.email = t.value;
+    state.contactError = "";
+    var alert = document.querySelector("[data-contact-error]");
+    if (alert) alert.remove();
+  }
+  if (t.id === "change") {
+    state.answers.change = t.value;
+    var btn = document.getElementById("next");
+    if (btn) btn.textContent = t.value.trim() ? "Continue" : "Skip";
+  }
+  if (t.id === "put-off-note") {
+    state.answers.putOffNote = t.value;
+    saveDraft();
+    resetIdle();
+  }
+  if (t.id === "delete-confirm") {
+    var confirmBtn = document.getElementById("confirm-clear");
+    if (confirmBtn) confirmBtn.disabled = t.value !== "DELETE";
+  }
+  if (t.id === "email" || t.id === "change") {
+    saveDraft();
+    resetIdle();
+  }
+});
+
+document.addEventListener("error", function (e) {
+  var img = e.target;
+  if (!img || !img.getAttribute || img.getAttribute("data-logo") !== "1") return;
+  var holder = document.createElement("div");
+  holder.innerHTML = logoMarkup(img.className || "logo");
+  if (img.parentNode && holder.firstChild) img.parentNode.replaceChild(holder.firstChild, img);
+}, true);
+
+document.addEventListener("change", function (e) {
+  if (e.target && e.target.id === "opt-in") {
+    state.answers.emailOptIn = e.target.checked;
+    state.contactError = "";
+    var alert = document.querySelector("[data-contact-error]");
+    if (alert) alert.remove();
+    saveDraft();
+    resetIdle();
+  }
+});
+
+document.addEventListener("keydown", function (e) {
+  resetIdle();
+  if (state.screen === "pin") {
+    if (e.key >= "0" && e.key <= "9") pressDigit(e.key);
+    else if (e.key === "Backspace") {
+      e.preventDefault();
+      backspacePin();
+    } else if (e.key === "Escape") closePin();
+    return;
+  }
+  if (state.screen === "question" && STEPS[state.step] && STEPS[state.step].kind === "rating") {
+    if (e.key >= "1" && e.key <= "5" && document.activeElement && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") {
+      choose(STEPS[state.step], Number(e.key));
+    }
+  }
+});
+
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState !== "visible") return;
+  if (state.screen === "thanks" && Date.now() >= state.thanksUntil) goStart();
+});
+
+window.addEventListener("pageshow", function (e) {
+  if (e.persisted) boot();
+});
+
+boot();
+</script>
+</body>
+</html>
