@@ -703,7 +703,7 @@
 "use strict";
 
 var STORAGE_KEY = "naughty-dates.responses.v1";
-var DRAFT_KEY = "naughty-dates.draft.v1";
+var DRAFT_KEY = "naughty-dates.draft.v2";
 var THANKS_KEY = "naughty-dates.thanks-until.v1";
 var PIN = "2580";
 var THANKS_MS = 5000;
@@ -748,19 +748,48 @@ var PIECE_PRICE_CHIPS = [
   { value: "6+", label: "£6+" }
 ];
 
-var AGE_OPTIONS = [
-  { value: "under_18", label: "Under 18" },
-  { value: "18_24", label: "18–24" },
-  { value: "25_34", label: "25–34" },
-  { value: "35_44", label: "35–44" },
-  { value: "45_54", label: "45–54" },
-  { value: "55_plus", label: "55+" },
-  { value: "prefer_not", label: "Prefer not to say" }
-];
-
 var BUY_SCORE = { definitely: 5, probably: 4, not_sure: 3, probably_not: 2, no: 1 };
 
 var STEPS = [
+  {
+    id: "cafeBuy",
+    kind: "single",
+    title: "Would you buy one next to the café till?",
+    options: [
+      { value: "yes_definitely", label: "Yes definitely" },
+      { value: "probably", label: "Probably" },
+      { value: "probably_not", label: "Probably not" },
+      { value: "no", label: "No" }
+    ]
+  },
+  {
+    id: "tooCheap",
+    kind: "single",
+    layout: "chips",
+    title: "At what price would it feel so cheap you'd doubt the quality?",
+    hint: "One piece, in a café.",
+    options: PIECE_PRICE_CHIPS
+  },
+  {
+    id: "tooExpensive",
+    kind: "single",
+    layout: "chips",
+    title: "At what price would it be too expensive to consider?",
+    hint: "One piece, in a café.",
+    options: PIECE_PRICE_CHIPS
+  },
+  {
+    id: "wouldBuy",
+    kind: "single",
+    title: "Would you buy them?",
+    options: [
+      { value: "definitely", label: "Definitely" },
+      { value: "probably", label: "Probably" },
+      { value: "not_sure", label: "Not sure" },
+      { value: "probably_not", label: "Probably not" },
+      { value: "no", label: "No" }
+    ]
+  },
   {
     id: "overall",
     kind: "rating",
@@ -839,45 +868,6 @@ var STEPS = [
     ]
   },
   {
-    id: "wouldBuy",
-    kind: "single",
-    title: "Would you buy them?",
-    options: [
-      { value: "definitely", label: "Definitely" },
-      { value: "probably", label: "Probably" },
-      { value: "not_sure", label: "Not sure" },
-      { value: "probably_not", label: "Probably not" },
-      { value: "no", label: "No" }
-    ]
-  },
-  {
-    id: "cafeBuy",
-    kind: "single",
-    title: "Would you buy one next to the café till?",
-    options: [
-      { value: "yes_definitely", label: "Yes definitely" },
-      { value: "probably", label: "Probably" },
-      { value: "probably_not", label: "Probably not" },
-      { value: "no", label: "No" }
-    ]
-  },
-  {
-    id: "tooCheap",
-    kind: "single",
-    layout: "chips",
-    title: "At what price would it feel so cheap you'd doubt the quality?",
-    hint: "One piece, in a café.",
-    options: PIECE_PRICE_CHIPS
-  },
-  {
-    id: "tooExpensive",
-    kind: "single",
-    layout: "chips",
-    title: "At what price would it be too expensive to consider?",
-    hint: "One piece, in a café.",
-    options: PIECE_PRICE_CHIPS
-  },
-  {
     id: "flavours",
     kind: "multi",
     title: "Which flavour variations would you try?",
@@ -902,8 +892,7 @@ var STEPS = [
   {
     id: "contact",
     kind: "contact",
-    title: "Give us your email if you'd like us to let you know when we launch (optional)",
-    hint: "Everything on this page is optional."
+    title: "Give us your email if you'd like us to let you know when we launch (optional)"
   }
 ];
 
@@ -929,8 +918,7 @@ var CSV_COLUMNS = [
   { header: "flavours", value: function (r) { return flavourLabels(r.flavours); } },
   { header: "would_change", value: function (r) { return String(r.change || "").trim(); } },
   { header: "email", value: function (r) { return r.emailOptIn ? (r.email || "") : ""; } },
-  { header: "email_opt_in", value: function (r) { return r.emailOptIn ? "yes" : "no"; } },
-  { header: "age_band", value: function (r) { return optionLabel("ageBand", r.ageBand); } }
+  { header: "email_opt_in", value: function (r) { return r.emailOptIn ? "yes" : "no"; } }
 ];
 
 var state = {
@@ -1144,10 +1132,6 @@ function draftHasProgress(draft) {
 
 function optionLabel(stepId, value) {
   if (value == null || value === "") return "";
-  if (stepId === "ageBand") {
-    var age = AGE_OPTIONS.find(function (o) { return o.value === value; });
-    return age ? age.label : String(value);
-  }
   var step = STEPS.find(function (s) { return s.id === stepId; });
   if (!step) return String(value);
   if (step.kind === "rating") {
@@ -1258,7 +1242,6 @@ function ratingOrBlank(value) {
 function buildRecord(mode) {
   var email = cleanText(state.answers.email, 120);
   var opt = mode === "full" && !!state.answers.emailOptIn && isEmail(email);
-  var age = AGE_OPTIONS.some(function (o) { return o.value === state.answers.ageBand; }) ? state.answers.ageBand : "";
   return {
     id: makeId(),
     submittedAt: new Date().toISOString(),
@@ -1281,8 +1264,7 @@ function buildRecord(mode) {
     flavours: knownFlavours(state.answers.flavours),
     change: cleanText(state.answers.change, 600),
     email: opt ? email : "",
-    emailOptIn: opt,
-    ageBand: age
+    emailOptIn: opt
   };
 }
 
@@ -1551,15 +1533,6 @@ function toggleFlavour(value) {
   resetIdle();
 }
 
-function toggleAge(value) {
-  if (state.screen !== "question" || STEPS[state.step].kind !== "contact") return;
-  state.answers.ageBand = state.answers.ageBand === value ? "" : value;
-  state.restored = false;
-  saveDraft();
-  render();
-  resetIdle();
-}
-
 function nextStep() {
   var step = STEPS[state.step];
   if (!step || state.step >= STEPS.length - 1) return;
@@ -1663,7 +1636,6 @@ function submitScoresOnly() {
   syncFromDom();
   state.answers.email = "";
   state.answers.emailOptIn = false;
-  state.answers.ageBand = "";
   state.contactError = "";
   submit("scores");
 }
@@ -2079,18 +2051,11 @@ function contactHtml() {
   var err = state.contactError
     ? '<p class="alert" data-contact-error role="alert">' + esc(state.contactError) + '</p>'
     : "";
-  var ages = AGE_OPTIONS.map(function (option) {
-    var on = state.answers.ageBand === option.value;
-    return '<button type="button" class="chip' + (on ? " is-selected" : "") + '" data-action="age" data-value="' + esc(option.value) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(option.label) + '</button>';
-  }).join("");
   return ''
-    + '<p class="field" id="age-label">Age band (optional)</p>'
-    + '<div class="chips" role="group" aria-labelledby="age-label">' + ages + '</div>'
     + '<form id="contact-form" autocomplete="off" novalidate>'
     + '<label class="field" for="email">Email</label>'
     + '<input id="email" name="nd_email" type="email" maxlength="120" inputmode="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="you@email.com" value="' + esc(state.answers.email || "") + '" aria-invalid="' + (state.contactError ? "true" : "false") + '">'
     + '<label class="optin"><input id="opt-in" type="checkbox"' + (state.answers.emailOptIn ? " checked" : "") + '><span>Yes, I\'m happy for Naughty Dates to email me about the launch</span></label>'
-    + '<p class="fineprint">We only save an email when that box is ticked. It stays on this device until the founders export it. Nothing is sent by itself.</p>'
     + err
     + '<button class="primary" type="submit">Done</button>'
     + '<button class="text-btn" type="button" data-action="skip-contact">Skip this page</button>'
@@ -2253,17 +2218,6 @@ function renderAdmin() {
     return summaryCard(step.id, step.title, "", flavourRows, n, "People can pick more than one. Percents are of everyone who answered.");
   }).join("");
 
-  var ageRows = AGE_OPTIONS.map(function (o) {
-    return {
-      label: o.label,
-      value: o.value,
-      count: responses.filter(function (r) { return r.ageBand === o.value; }).length
-    };
-  });
-  var ageAnswered = ageRows.reduce(function (sum, r) { return sum + r.count; }, 0);
-  var ageNote = n && ageAnswered !== n ? (ageAnswered + " of " + n + " answered.") : "";
-  var ageCard = summaryCard("ageBand", "Age band", "", ageRows, n, ageNote);
-
   var comments = [];
   responses.forEach(function (r) {
     if (String(r.putOffNote || "").trim()) {
@@ -2356,7 +2310,6 @@ function renderAdmin() {
     + '<button type="button" class="danger" data-action="clear">Clear all data</button>'
     + '</div>'
     + cards
-    + ageCard
     + '<section class="qcard" data-summary="change"><h3>What they\'d change</h3>' + commentHtml + '</section>'
     + '<section class="qcard" data-summary="emails"><h3>Launch emails (' + emails.length + ')</h3>'
     + '<p class="note">Only people who ticked the box. Export the CSV to take this list with you. Nothing here is emailed on its own.</p>'
@@ -2548,7 +2501,6 @@ document.addEventListener("click", function (e) {
   else if (action === "choice") choose(STEPS[state.step], value);
   else if (action === "rating") choose(STEPS[state.step], Number(value));
   else if (action === "flavour") toggleFlavour(value);
-  else if (action === "age") toggleAge(value);
   else if (action === "next") nextStep();
   else if (action === "skip-contact") submitScoresOnly();
   else if (action === "thanks-now") goStart();
