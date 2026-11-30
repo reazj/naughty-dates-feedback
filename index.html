@@ -703,7 +703,7 @@
 "use strict";
 
 var STORAGE_KEY = "naughty-dates.responses.v1";
-var DRAFT_KEY = "naughty-dates.draft.v2";
+var DRAFT_KEY = "naughty-dates.draft.v3";
 var THANKS_KEY = "naughty-dates.thanks-until.v1";
 var PIN = "2580";
 var THANKS_MS = 5000;
@@ -717,11 +717,7 @@ var PIN_LOCK_MS = 20000;
 var PRODUCT_BLURB = "A juicy date, filled with peanut butter and covered in chocolate.";
 var ALLERGEN_WARNING = "ALLERGY WARNING: CONTAINS PEANUTS";
 
-// Café till test. Each person is shown one of these single-piece prices, chosen at random.
-// Edit this list to try different prices. Use numbers, in pounds.
-var CAFE_TEST_PRICES = [2, 3, 4];
-
-// Chips for the two "one piece in a café" price questions.
+// Chips for the too-expensive and too-cheap price questions. One piece, in pounds.
 var PUT_OFF = [
   { value: "too_sweet", label: "Too sweet" },
   { value: "too_much_pb", label: "Too much peanut butter" },
@@ -752,33 +748,6 @@ var BUY_SCORE = { definitely: 5, probably: 4, not_sure: 3, probably_not: 2, no: 
 
 var STEPS = [
   {
-    id: "cafeBuy",
-    kind: "single",
-    title: "Would you buy one next to the café till?",
-    options: [
-      { value: "yes_definitely", label: "Yes definitely" },
-      { value: "probably", label: "Probably" },
-      { value: "probably_not", label: "Probably not" },
-      { value: "no", label: "No" }
-    ]
-  },
-  {
-    id: "tooCheap",
-    kind: "single",
-    layout: "chips",
-    title: "At what price would it feel so cheap you'd doubt the quality?",
-    hint: "One piece, in a café.",
-    options: PIECE_PRICE_CHIPS
-  },
-  {
-    id: "tooExpensive",
-    kind: "single",
-    layout: "chips",
-    title: "At what price would it be too expensive to consider?",
-    hint: "One piece, in a café.",
-    options: PIECE_PRICE_CHIPS
-  },
-  {
     id: "wouldBuy",
     kind: "single",
     title: "Would you buy them?",
@@ -789,6 +758,22 @@ var STEPS = [
       { value: "probably_not", label: "Probably not" },
       { value: "no", label: "No" }
     ]
+  },
+  {
+    id: "tooExpensive",
+    kind: "single",
+    layout: "chips",
+    title: "At what price would it be too expensive to consider?",
+    hint: "One piece, in a café.",
+    options: PIECE_PRICE_CHIPS
+  },
+  {
+    id: "tooCheap",
+    kind: "single",
+    layout: "chips",
+    title: "At what price would it feel so cheap you'd doubt the quality?",
+    hint: "One piece, in a café.",
+    options: PIECE_PRICE_CHIPS
   },
   {
     id: "overall",
@@ -911,10 +896,8 @@ var CSV_COLUMNS = [
   { header: "texture", value: function (r) { return r.texture == null ? "" : r.texture; } },
   { header: "size", value: function (r) { return optionLabel("size", r.size); } },
   { header: "would_buy", value: function (r) { return optionLabel("wouldBuy", r.wouldBuy); } },
-  { header: "cafe_price_shown", value: function (r) { return formatPounds(r.cafePriceShown); } },
-  { header: "cafe_would_buy", value: function (r) { return optionLabel("cafeBuy", r.cafeBuy); } },
-  { header: "price_too_cheap", value: function (r) { return formatPounds(r.tooCheap); } },
   { header: "price_too_expensive", value: function (r) { return formatPounds(r.tooExpensive); } },
+  { header: "price_too_cheap", value: function (r) { return formatPounds(r.tooCheap); } },
   { header: "flavours", value: function (r) { return flavourLabels(r.flavours); } },
   { header: "would_change", value: function (r) { return String(r.change || "").trim(); } },
   { header: "email", value: function (r) { return r.emailOptIn ? (r.email || "") : ""; } },
@@ -1257,10 +1240,8 @@ function buildRecord(mode) {
     texture: ratingOrBlank(state.answers.texture),
     size: state.answers.size || "",
     wouldBuy: state.answers.wouldBuy || "",
-    cafePriceShown: cafePriceForRecord(),
-    cafeBuy: state.answers.cafeBuy || "",
-    tooCheap: state.answers.tooCheap || "",
     tooExpensive: state.answers.tooExpensive || "",
+    tooCheap: state.answers.tooCheap || "",
     flavours: knownFlavours(state.answers.flavours),
     change: cleanText(state.answers.change, 600),
     email: opt ? email : "",
@@ -1289,29 +1270,8 @@ function mean(nums) {
   return nums.reduce(function (a, b) { return a + b; }, 0) / nums.length;
 }
 
-function pickCafePrice() {
-  return CAFE_TEST_PRICES[Math.floor(Math.random() * CAFE_TEST_PRICES.length)];
-}
-
-function ensureCafePrice() {
-  var current = Number(state.answers.cafePriceShown);
-  if (CAFE_TEST_PRICES.indexOf(current) !== -1) return;
-  state.answers.cafePriceShown = pickCafePrice();
-  if (state.screen === "question") saveDraft();
-}
-
-function cafePriceForRecord() {
-  var n = Number(state.answers.cafePriceShown);
-  return CAFE_TEST_PRICES.indexOf(n) === -1 ? "" : n;
-}
-
 function stepTitle(step) {
-  if (!step) return "";
-  if (step.id === "cafeBuy") {
-    ensureCafePrice();
-    return "Imagine you see one of these in a café next to the till. Would you buy one for " + formatPounds(state.answers.cafePriceShown) + "?";
-  }
-  return step.title;
+  return step ? step.title : "";
 }
 
 function priceNumber(value) {
@@ -1350,10 +1310,6 @@ function medianPriceLabel(rawValues) {
   return formatPounds(pick.raw);
 }
 
-function isCafeYes(record) {
-  return record.cafeBuy === "yes_definitely" || record.cafeBuy === "probably";
-}
-
 function ratingNums(responses, id) {
   return responses.map(function (r) { return Number(r[id]); }).filter(function (n) { return n >= 1 && n <= 5; });
 }
@@ -1390,7 +1346,6 @@ function goStart() {
 function beginFull() {
   clearTimers();
   try { sessionStorage.removeItem(THANKS_KEY); } catch (err) { /* ignore */ }
-  ensureCafePrice();
   state.step = 0;
   state.restored = false;
   state.contactError = "";
@@ -1406,7 +1361,6 @@ function beginFull() {
 
 function thumbsUp() {
   state.answers = { firstImpression: "up", putOff: [], putOffNote: "" };
-  state.answers.cafePriceShown = pickCafePrice();
   beginFull();
 }
 
@@ -2143,9 +2097,6 @@ function renderAdmin() {
   var buyAnswered = responses.filter(function (r) { return r.wouldBuy; });
   var yes = buyAnswered.filter(function (r) { return r.wouldBuy === "definitely" || r.wouldBuy === "probably"; }).length;
   var buyPct = buyAnswered.length ? Math.round((yes / buyAnswered.length) * 100) + "%" : "—";
-  var cafeAnswered = responses.filter(function (r) { return r.cafeBuy; });
-  var cafeYes = cafeAnswered.filter(isCafeYes).length;
-  var cafePct = cafeAnswered.length ? Math.round((cafeYes / cafeAnswered.length) * 100) + "%" : "—";
   var cheapMedian = medianPriceLabel(responses.map(function (r) { return r.tooCheap; }));
   var dearMedian = medianPriceLabel(responses.map(function (r) { return r.tooExpensive; }));
   var mismatched = responses.filter(function (r) {
@@ -2185,9 +2136,6 @@ function renderAdmin() {
       if (step.id === "wouldBuy") {
         extra = '<p class="avg" data-avg="' + (buyIntent == null ? "" : formatMean(buyIntent)) + '">Average ' + formatMean(buyIntent) + ' / 5</p>';
         note = "Definitely is 5, No is 1. Would buy in the summary counts Definitely and Probably.";
-      }
-      if (step.id === "cafeBuy") {
-        note = "Each person saw one price, picked at random from the test list. Yes at the till counts Yes definitely and Probably.";
       }
       if (step.id === "tooCheap") {
         extra = '<p class="avg" data-median="' + esc(cheapMedian) + '">Median ' + esc(cheapMedian) + '</p>';
@@ -2241,18 +2189,6 @@ function renderAdmin() {
       return '<li>' + esc(r.email) + '</li>';
     }).join("") + '</ul>'
     : '<p class="note">No launch emails yet.</p>';
-  var priceList = CAFE_TEST_PRICES.map(formatPounds).join(", ");
-  var cafeBits = CAFE_TEST_PRICES.map(function (price) {
-    var shown = responses.filter(function (r) { return Number(r.cafePriceShown) === Number(price); });
-    var yesCount = shown.filter(isCafeYes).length;
-    var pct = shown.length ? Math.round((yesCount / shown.length) * 100) : 0;
-    var countLabel = shown.length ? yesCount + "/" + shown.length : "—";
-    return '<div class="dist" data-price="' + price + '" data-shown="' + shown.length + '" data-yes="' + yesCount + '">'
-      + '<span class="dist-label">' + esc(formatPounds(price)) + '</span>'
-      + '<span class="dist-n">' + countLabel + '<small>' + pct + '%</small></span>'
-      + '<span class="track"><span class="fill' + (shown.length && pct >= 50 ? " hot" : "") + '" style="width:' + pct + '%"></span></span>'
-      + '</div>';
-  }).join("");
   var upCount = responses.filter(function (r) { return r.firstImpression === "up"; }).length;
   var downCount = responses.filter(function (r) { return r.firstImpression === "down"; }).length;
   var impressionRows = [
@@ -2277,14 +2213,6 @@ function renderAdmin() {
   });
   var impressionCard = summaryCard("firstImpression", "Tried a Naughty Date?", "", impressionRows, upCount + downCount, "The first tap on the stall screen.");
   var putCard = summaryCard("putOff", "What put them off", "", putRows, downCount, "From thumbs down. People can pick more than one.");
-  var cafeCard = '<section class="qcard" data-summary="cafePrices">'
-    + '<h3>At the café till</h3>'
-    + '<p class="note">One piece, next to the till. Each person saw one of ' + esc(priceList) + '. Yes means Yes definitely or Probably.</p>'
-    + (n ? cafeBits : '<p class="note">No answers yet.</p>')
-    + '<p class="avg" data-median-cheap="' + esc(cheapMedian) + '" data-median-dear="' + esc(dearMedian) + '">Too cheap to trust ' + esc(cheapMedian) + ' · Too expensive ' + esc(dearMedian) + '</p>'
-    + '<p class="note">Those two are the medians for one piece. £6+ is the top chip.</p>'
-    + '</section>';
-
   var warning = state.storageWarning ? '<p class="alert" role="alert">' + esc(state.storageWarning) + '</p>' : "";
 
   return ''
@@ -2299,11 +2227,9 @@ function renderAdmin() {
     + '<div class="stat"><b data-stat="count">' + n + '</b><span>Responses</span></div>'
     + '<div class="stat"><b data-stat="overall">' + formatMean(overall) + '</b><span>Average liking</span></div>'
     + '<div class="stat"><b data-stat="buy">' + buyPct + '</b><span>Would buy</span></div>'
-    + '<div class="stat"><b data-stat="cafe">' + cafePct + '</b><span>Yes at the till</span></div>'
-    + '</div><p class="hero-note"><span>Chocolate ' + formatMean(chocolate) + '</span><span>Texture ' + formatMean(texture) + '</span><span>Buy intent ' + formatMean(buyIntent) + '/5</span></p></div>'
+    + '</div><p class="hero-note"><span>Chocolate ' + formatMean(chocolate) + '</span><span>Texture ' + formatMean(texture) + '</span><span>Buy intent ' + formatMean(buyIntent) + '/5</span><span>Too expensive ' + esc(dearMedian) + '</span><span>Too cheap ' + esc(cheapMedian) + '</span></p></div>'
     + impressionCard
     + putCard
-    + cafeCard
     + '<div class="actions">'
     + '<button type="button" class="primary" data-action="export">Export CSV</button>'
     + '<button type="button" class="secondary" data-action="copy">Copy JSON</button>'
@@ -2403,7 +2329,6 @@ function boot() {
     state.step = draft.step;
     render();
     scrollTop();
-    ensureCafePrice();
     announce("Welcome back. Question " + (state.step + 1) + " of " + STEPS.length + ". " + stepTitle(STEPS[state.step]));
     resetIdle();
     return;
