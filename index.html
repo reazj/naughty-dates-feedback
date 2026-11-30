@@ -99,10 +99,10 @@
   .lockup { text-align: center; transition: transform 0.15s ease; }
   .lockup.is-holding, .brand.is-holding { transform: scale(0.96); }
   .logo {
-    width: 200px;
+    width: 168px;
     height: auto;
     display: block;
-    margin: 4px auto 0;
+    margin: 0 auto;
     filter: drop-shadow(0 10px 14px rgba(42, 22, 15, 0.18));
   }
   .thanks .logo { width: 116px; margin-top: 0; }
@@ -445,13 +445,52 @@
   .attract-title {
     font-family: var(--script);
     font-weight: 400;
-    font-size: 44px;
-    line-height: 1.16;
+    font-size: 40px;
+    line-height: 1.14;
     letter-spacing: 0.01em;
     text-align: center;
-    margin: 14px 0 8px;
+    margin: 8px 0 6px;
     color: var(--logo-brown);
     text-wrap: balance;
+  }
+  .attract-lead {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--ink);
+    margin: 0 auto 12px;
+    max-width: 28rem;
+  }
+  .allergy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border: 3px solid #9B1B1B;
+    border-radius: 16px;
+    background: #FDECEA;
+    color: #6B1010;
+    box-sizing: border-box;
+  }
+  .allergy-icon {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    display: block;
+  }
+  .allergy p {
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1.25;
+    letter-spacing: 0.03em;
+    text-align: left;
   }
   .wordmark {
     font-family: var(--serif);
@@ -464,11 +503,11 @@
   .thumbs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-top: 8px;
+    gap: 12px;
+    margin-top: 0;
   }
   .thumb {
-    min-height: 156px;
+    min-height: 140px;
     border-radius: 28px;
     background: var(--paper);
     border: 2px solid var(--line);
@@ -614,10 +653,14 @@
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   @media (min-width: 800px) {
     .start h1 { font-size: 72px; }
-    .attract-title { font-size: 60px; }
-    .thumb { min-height: 240px; border-radius: 36px; }
-    .thumb-icon { font-size: 120px; }
-    .thumb b { font-size: 28px; }
+    .attract-title { font-size: 52px; }
+    .attract-lead { font-size: 22px; max-width: 34rem; margin-bottom: 16px; }
+    .allergy { padding: 14px 18px; gap: 12px; margin-bottom: 16px; border-width: 3px; }
+    .allergy-icon { width: 34px; height: 34px; }
+    .allergy p { font-size: 22px; }
+    .thumb { min-height: 200px; border-radius: 36px; }
+    .thumb-icon { font-size: 104px; }
+    .thumb b { font-size: 26px; }
     .wordmark { font-size: 36px; }
     h1.q { font-size: 46px; }
     h1.q.long { font-size: 36px; }
@@ -626,13 +669,16 @@
     .rate { min-height: 84px; font-size: 32px; }
     .primary { min-height: 72px; font-size: 22px; }
     .screen { padding-left: 28px; padding-right: 28px; }
-    .logo { width: 230px; }
+    .logo { width: 196px; }
   }
   @media (max-width: 360px) {
     .start h1 { font-size: 44px; }
-    .attract-title { font-size: 36px; }
-    .thumb { min-height: 132px; }
-    .thumb-icon { font-size: 64px; }
+    .attract-title { font-size: 34px; }
+    .attract-lead { font-size: 16px; }
+    .allergy p { font-size: 16px; }
+    .allergy-icon { width: 24px; height: 24px; }
+    .thumb { min-height: 124px; }
+    .thumb-icon { font-size: 60px; }
     .thumb b { font-size: 17px; }
     h1.q { font-size: 32px; }
     .screen { padding-left: 16px; padding-right: 16px; }
@@ -673,6 +719,11 @@ var IDLE_MS = 120000;
 var LONG_PRESS_MS = 3000;
 var TAP_WINDOW_MS = 4000;
 var PIN_LOCK_MS = 20000;
+
+// Attract-screen product line and allergen warning. Edit ALLERGEN_WARNING
+// if you later need to mention more allergens (for example milk or soya).
+var PRODUCT_BLURB = "A juicy date, filled with peanut butter and covered in chocolate.";
+var ALLERGEN_WARNING = "ALLERGY WARNING: CONTAINS PEANUTS";
 
 // Café till test. Each person is shown one of these single-piece prices, chosen at random.
 // Edit this list to try different prices. Use numbers, in pounds.
@@ -1862,6 +1913,18 @@ function clearAll() {
   toast(state.storageWarning ? "Couldn't clear saved answers." : "All responses deleted.");
 }
 
+function allergyBanner() {
+  return ''
+    + '<aside class="allergy" role="status">'
+    + '<svg class="allergy-icon" viewBox="0 0 24 24" aria-hidden="true">'
+    + '<path fill="#9B1B1B" d="M12 2.2 L22.5 20.8 H1.5 Z"/>'
+    + '<rect x="10.9" y="8.4" width="2.2" height="7.1" rx="0.8" fill="#FDECEA"/>'
+    + '<rect x="10.9" y="16.6" width="2.2" height="2.2" rx="1.1" fill="#FDECEA"/>'
+    + '</svg>'
+    + '<p>' + esc(ALLERGEN_WARNING) + '</p>'
+    + '</aside>';
+}
+
 function renderStart() {
   return ''
     + '<section class="screen attract" data-screen="start">'
@@ -1869,11 +1932,12 @@ function renderStart() {
     + logoImg()
     + '</div>'
     + '<h1 class="attract-title">Tried a Naughty Date? What did you think?</h1>'
+    + '<p class="attract-lead">' + esc(PRODUCT_BLURB) + '</p>'
+    + allergyBanner()
     + '<div class="thumbs">'
     + '<button type="button" class="thumb" data-action="up" aria-label="Thumbs up, loved it"><span class="thumb-icon" aria-hidden="true">👍</span><b>Loved it</b></button>'
     + '<button type="button" class="thumb" data-action="down" aria-label="Thumbs down, not for me"><span class="thumb-icon" aria-hidden="true">👎</span><b>Not for me</b></button>'
     + '</div>'
-    + '<p class="fine">Contains peanuts.</p>'
     + '</section>';
 }
 
