@@ -18,9 +18,11 @@ Add it to the iPhone or iPad Home Screen from Safari’s Share sheet (Add to Hom
 
 Use a normal Safari tab or the Home Screen icon. If storage is blocked, including in Private Browsing, the page shows a small “Not saving” flag and a warning on the founders’ screen. Nothing is saved silently.
 
-## Logo
+## Logo and title type
 
-The stall screen and the header both use `logo.png` in this folder. To use your own logo, replace that file and keep the name `logo.png`. A wide picture around 800×500 pixels with a transparent background sits best on the cream page. If the file is missing, the page draws the built-in date instead.
+The stall screen uses `logo.png` (the date mark and the “naughty date” wordmark, on a transparent background). The small header icon uses `icon-192.png`, which is just the date on the cream background, matching the Home Screen icons.
+
+Titles and display headings are set in [Cookie](https://fonts.google.com/specimen/Cookie) by Ania Kruk, self-hosted as `cookie.woff2` so the kiosk still works offline. Cookie is licensed under the SIL Open Font License (see `COOKIE-OFL.txt`). Body text and buttons stay in the existing system sans/serif stack. If `logo.png` is missing, the page draws the built-in date instead.
 
 ## On the day
 
@@ -32,7 +34,7 @@ The opening screen is the first question: a thumbs up continues into the full su
 
 ## Founders’ screen
 
-On the logo (the date, or the Naughty Dates wordmark):
+On the logo:
 
 - long-press for 3 seconds, or
 - tap it 5 times,
@@ -50,5 +52,6 @@ The PIN only stops a casual customer opening the summary. It is not encryption. 
 ## Files
 
 - `index.html` — the kiosk
-- `logo.png` — the logo on the stall screen and in the header. Replace this file to change it.
+- `logo.png` — the logo on the stall screen. Replace this file to change it.
+- `cookie.woff2`, `COOKIE-OFL.txt` — Cookie title typeface and its OFL licence
 - `manifest.webmanifest`, `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png` — Home Screen icon and full-screen metadata
