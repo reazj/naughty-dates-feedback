@@ -360,6 +360,15 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  .skip-end {
+    min-height: 48px;
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 650;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .foot, .fine {
     text-align: center;
     color: var(--muted);
@@ -703,7 +712,7 @@
 "use strict";
 
 var STORAGE_KEY = "naughty-dates.responses.v1";
-var DRAFT_KEY = "naughty-dates.draft.v3";
+var DRAFT_KEY = "naughty-dates.draft.v4";
 var THANKS_KEY = "naughty-dates.thanks-until.v1";
 var PIN = "2580";
 var THANKS_MS = 5000;
@@ -775,25 +784,7 @@ var STEPS = [
     hint: "One piece, in a café.",
     options: PIECE_PRICE_CHIPS
   },
-  {
-    id: "overall",
-    kind: "rating",
-    title: "Overall, how much did you like it?",
-    hint: "One bite. Honest score.",
-    low: "Not for me",
-    high: "Loved it",
-    labels: ["Didn't like it", "It was ok", "Liked it", "Really liked it", "Loved it"]
-  },
-  {
-    id: "chocolate",
-    kind: "rating",
-    title: "How was the taste of the chocolate?",
-    hint: "Score the flavour, not how thick the coat is.",
-    low: "Not for me",
-    high: "Outstanding",
-    labels: ["Not for me", "It was ok", "Good", "Great", "Outstanding"]
-  },
-  {
+{
     id: "peanutButter",
     kind: "single",
     title: "Peanut butter amount?",
@@ -833,16 +824,7 @@ var STEPS = [
       { value: "too_chewy", label: "Too chewy" }
     ]
   },
-  {
-    id: "texture",
-    kind: "rating",
-    title: "Texture of the whole bite?",
-    hint: "Chocolate, peanut butter and the date together.",
-    low: "Unpleasant",
-    high: "Lovely",
-    labels: ["Unpleasant", "A bit off", "Fine", "Nice", "Lovely"]
-  },
-  {
+{
     id: "size",
     kind: "single",
     title: "Size of one piece?",
@@ -868,16 +850,42 @@ var STEPS = [
       { value: "vegan", label: "Vegan" }
     ]
   },
-  {
-    id: "change",
-    kind: "text",
-    title: "What would you change?",
-    hint: "Optional. Salt, size, the name, the lot."
-  },
-  {
+{
     id: "contact",
     kind: "contact",
     title: "Give us your email if you'd like us to let you know when we launch (optional)"
+  }
+];
+
+
+// Kept so older saved rows still export and show in the kitchen notes.
+var RETIRED_STEPS = [
+  {
+    id: "overall",
+    kind: "rating",
+    title: "Overall, how much did you like it?",
+    hint: "One bite. Honest score.",
+    low: "Not for me",
+    high: "Loved it",
+    labels: ["Didn't like it", "It was ok", "Liked it", "Really liked it", "Loved it"]
+  },
+  {
+    id: "chocolate",
+    kind: "rating",
+    title: "How was the taste of the chocolate?",
+    hint: "Score the flavour, not how thick the coat is.",
+    low: "Not for me",
+    high: "Outstanding",
+    labels: ["Not for me", "It was ok", "Good", "Great", "Outstanding"]
+  },
+  {
+    id: "texture",
+    kind: "rating",
+    title: "Texture of the whole bite?",
+    hint: "Chocolate, peanut butter and the date together.",
+    low: "Unpleasant",
+    high: "Lovely",
+    labels: ["Unpleasant", "A bit off", "Fine", "Nice", "Lovely"]
   }
 ];
 
@@ -887,21 +895,19 @@ var CSV_COLUMNS = [
   { header: "first_impression", value: function (r) { return impressionLabel(r.firstImpression); } },
   { header: "put_off", value: function (r) { return putOffLabels(r.putOff); } },
   { header: "put_off_note", value: function (r) { return String(r.putOffNote || "").trim(); } },
-  { header: "overall", value: function (r) { return r.overall == null ? "" : r.overall; } },
-  { header: "chocolate", value: function (r) { return r.chocolate == null ? "" : r.chocolate; } },
   { header: "peanut_butter", value: function (r) { return optionLabel("peanutButter", r.peanutButter); } },
   { header: "sweetness", value: function (r) { return optionLabel("sweetness", r.sweetness); } },
   { header: "moisture", value: function (r) { return optionLabel("moisture", r.moisture); } },
   { header: "chewiness", value: function (r) { return optionLabel("chewiness", r.chewiness); } },
-  { header: "texture", value: function (r) { return r.texture == null ? "" : r.texture; } },
   { header: "size", value: function (r) { return optionLabel("size", r.size); } },
   { header: "would_buy", value: function (r) { return optionLabel("wouldBuy", r.wouldBuy); } },
   { header: "price_too_expensive", value: function (r) { return formatPounds(r.tooExpensive); } },
   { header: "price_too_cheap", value: function (r) { return formatPounds(r.tooCheap); } },
   { header: "flavours", value: function (r) { return flavourLabels(r.flavours); } },
-  { header: "would_change", value: function (r) { return String(r.change || "").trim(); } },
   { header: "email", value: function (r) { return r.emailOptIn ? (r.email || "") : ""; } },
-  { header: "email_opt_in", value: function (r) { return r.emailOptIn ? "yes" : "no"; } }
+  { header: "email_opt_in", value: function (r) { return r.emailOptIn ? "yes" : "no"; } },
+  { header: "completed", value: function (r) { return r.completed === false ? "no" : "yes"; } },
+  { header: "skipped_at", value: function (r) { return r.skippedAt || ""; } }
 ];
 
 var state = {
@@ -921,7 +927,10 @@ var state = {
   thanksUntil: 0,
   shake: false,
   storageWarning: "",
-  submitting: false
+  submitting: false,
+  savedRecordId: "",
+  skippedToEnd: false,
+  skipReturn: null
 };
 
 var timers = { advance: 0, thanks: 0, idle: 0, press: 0, thanksTick: 0, lockTick: 0 };
@@ -1075,7 +1084,10 @@ function saveDraft() {
       step: state.step,
       shortStep: state.shortStep || 0,
       screen: state.screen === "short" ? "short" : "question",
-      answers: state.answers
+      answers: state.answers,
+      savedRecordId: state.savedRecordId || "",
+      skippedToEnd: !!state.skippedToEnd,
+      skipReturn: state.skipReturn || null
     }));
   } catch (err) { /* the finished responses are what must survive */ }
 }
@@ -1113,9 +1125,21 @@ function draftHasProgress(draft) {
   });
 }
 
+function findStep(stepId) {
+  var i;
+  for (i = 0; i < STEPS.length; i++) if (STEPS[i].id === stepId) return STEPS[i];
+  for (i = 0; i < RETIRED_STEPS.length; i++) if (RETIRED_STEPS[i].id === stepId) return RETIRED_STEPS[i];
+  return null;
+}
+
+function contactStepIndex() {
+  for (var i = 0; i < STEPS.length; i++) if (STEPS[i].id === "contact") return i;
+  return STEPS.length - 1;
+}
+
 function optionLabel(stepId, value) {
   if (value == null || value === "") return "";
-  var step = STEPS.find(function (s) { return s.id === stepId; });
+  var step = findStep(stepId);
   if (!step) return String(value);
   if (step.kind === "rating") {
     var n = Number(value);
@@ -1231,21 +1255,19 @@ function buildRecord(mode) {
     firstImpression: state.answers.firstImpression === "up" || state.answers.firstImpression === "down" ? state.answers.firstImpression : "",
     putOff: knownPutOff(state.answers.putOff),
     putOffNote: cleanText(state.answers.putOffNote, 600),
-    overall: ratingOrBlank(state.answers.overall),
-    chocolate: ratingOrBlank(state.answers.chocolate),
     peanutButter: state.answers.peanutButter || "",
     sweetness: state.answers.sweetness || "",
     moisture: state.answers.moisture || "",
     chewiness: state.answers.chewiness || "",
-    texture: ratingOrBlank(state.answers.texture),
     size: state.answers.size || "",
     wouldBuy: state.answers.wouldBuy || "",
     tooExpensive: state.answers.tooExpensive || "",
     tooCheap: state.answers.tooCheap || "",
     flavours: knownFlavours(state.answers.flavours),
-    change: cleanText(state.answers.change, 600),
     email: opt ? email : "",
-    emailOptIn: opt
+    emailOptIn: opt,
+    completed: true,
+    skippedAt: ""
   };
 }
 
@@ -1338,6 +1360,9 @@ function goStart() {
   state.contactError = "";
   state.modal = null;
   state.submitting = false;
+  state.savedRecordId = "";
+  state.skippedToEnd = false;
+  state.skipReturn = null;
   render();
   scrollTop();
   announce("Naughty Dates. Ready for the next person.");
@@ -1439,6 +1464,22 @@ function back() {
     goStart();
     return;
   }
+  if (state.screen === "question" && state.skippedToEnd && state.skipReturn && STEPS[state.step] && STEPS[state.step].kind === "contact") {
+    var ret = state.skipReturn;
+    state.skippedToEnd = false;
+    state.screen = ret.screen || "question";
+    state.step = typeof ret.step === "number" ? ret.step : 0;
+    state.shortStep = typeof ret.shortStep === "number" ? ret.shortStep : 0;
+    state.restored = false;
+    state.contactError = "";
+    saveDraft();
+    render();
+    scrollTop();
+    if (state.screen === "short") announce(state.shortStep === 0 ? "What put you off?" : "Anything else?");
+    else announce("Question " + (state.step + 1) + " of " + STEPS.length + ". " + stepTitle(STEPS[state.step]));
+    resetIdle();
+    return;
+  }
   if (state.screen !== "question" || state.step === 0) return;
   state.step -= 1;
   state.restored = false;
@@ -1504,38 +1545,76 @@ function nextStep() {
   resetIdle();
 }
 
+function findSavedRecord() {
+  if (!state.savedRecordId) return null;
+  var all = loadResponses();
+  for (var i = 0; i < all.length; i++) {
+    if (all[i].id === state.savedRecordId) return all[i];
+  }
+  return null;
+}
+
+function upsertSavedRecord(mode, extras) {
+  var record = buildRecord(mode);
+  extras = extras || {};
+  if (extras.id) record.id = extras.id;
+  if (extras.submittedAt) record.submittedAt = extras.submittedAt;
+  if (Object.prototype.hasOwnProperty.call(extras, "completed")) record.completed = extras.completed;
+  if (Object.prototype.hasOwnProperty.call(extras, "skippedAt")) record.skippedAt = extras.skippedAt || "";
+  var all = loadResponses();
+  var idx = -1;
+  if (record.id) {
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].id === record.id) { idx = i; break; }
+    }
+  }
+  if (idx >= 0) all[idx] = record;
+  else all.push(record);
+  saveResponses(all);
+  var check = loadResponses();
+  if (!check.some(function (r) { return r.id === record.id; })) throw new Error("not stored");
+  state.savedRecordId = record.id;
+  return record;
+}
+
+function saveFailure() {
+  state.submitting = false;
+  state.contactError = "Couldn't save on this device. Please tell the person with the iPad.";
+  render();
+  announce(state.contactError);
+}
+
 function submit(mode) {
   if (state.submitting) return;
-  var missing = requiredMissing();
-  if (missing) {
-    state.submitting = false;
-    state.step = STEPS.findIndex(function (s) { return s.id === missing; });
-    state.screen = "question";
-    state.contactError = "";
-    render();
-    scrollTop();
-    announce("Still need an answer. " + stepTitle(STEPS[state.step]));
-    resetIdle();
-    return;
+  if (!state.skippedToEnd) {
+    var missing = requiredMissing();
+    if (missing) {
+      state.submitting = false;
+      state.step = STEPS.findIndex(function (s) { return s.id === missing; });
+      state.screen = "question";
+      state.contactError = "";
+      render();
+      scrollTop();
+      announce("Still need an answer. " + stepTitle(STEPS[state.step]));
+      resetIdle();
+      return;
+    }
   }
   state.submitting = true;
-  var record;
   try {
-    record = buildRecord(mode);
-    var all = loadResponses();
-    all.push(record);
-    saveResponses(all);
-    var check = loadResponses();
-    if (!check.some(function (r) { return r.id === record.id; })) throw new Error("not stored");
+    var existing = findSavedRecord();
+    upsertSavedRecord(mode, {
+      id: existing ? existing.id : "",
+      submittedAt: new Date().toISOString(),
+      completed: true,
+      skippedAt: existing && existing.skippedAt ? existing.skippedAt : ""
+    });
   } catch (err) {
-    state.submitting = false;
-    state.contactError = "Couldn't save on this device. Please tell the person with the iPad.";
     if (state.screen !== "short") {
       state.screen = "question";
-      state.step = STEPS.length - 1;
+      state.step = contactStepIndex();
     }
-    render();
-    announce(state.contactError);
+    saveFailure();
     return;
   }
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -1546,23 +1625,56 @@ function submitShort() {
   if (state.submitting) return;
   syncShortNote();
   state.submitting = true;
-  var record;
   try {
-    record = buildRecord("short");
-    var all = loadResponses();
-    all.push(record);
-    saveResponses(all);
-    var check = loadResponses();
-    if (!check.some(function (r) { return r.id === record.id; })) throw new Error("not stored");
+    var existing = findSavedRecord();
+    upsertSavedRecord("short", {
+      id: existing ? existing.id : "",
+      submittedAt: new Date().toISOString(),
+      completed: true,
+      skippedAt: existing && existing.skippedAt ? existing.skippedAt : ""
+    });
   } catch (err) {
-    state.submitting = false;
-    state.contactError = "Couldn't save on this device. Please tell the person with the iPad.";
-    render();
-    announce(state.contactError);
+    saveFailure();
     return;
   }
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   startThanks();
+}
+
+function skipToEnd() {
+  if (state.submitting) return;
+  if (state.screen === "question" && STEPS[state.step] && STEPS[state.step].kind === "contact") return;
+  syncFromDom();
+  syncShortNote();
+  var now = new Date().toISOString();
+  try {
+    var existing = findSavedRecord();
+    upsertSavedRecord("partial", {
+      id: existing ? existing.id : "",
+      submittedAt: existing && existing.submittedAt ? existing.submittedAt : now,
+      completed: false,
+      skippedAt: existing && existing.skippedAt ? existing.skippedAt : now
+    });
+  } catch (err) {
+    saveFailure();
+    return;
+  }
+  state.skippedToEnd = true;
+  state.skipReturn = { screen: state.screen, step: state.step, shortStep: state.shortStep };
+  state.screen = "question";
+  state.step = contactStepIndex();
+  state.restored = false;
+  state.contactError = "";
+  state.submitting = false;
+  saveDraft();
+  render();
+  scrollTop();
+  announce(stepTitle(STEPS[state.step]));
+  resetIdle();
+}
+
+function skipEndBtn() {
+  return '<button type="button" class="text-btn skip-end" data-action="skip-end">Skip to the end</button>';
 }
 
 function syncFromDom() {
@@ -1900,6 +2012,7 @@ function renderShort() {
     + banner
     + body
     + '<div class="actions">' + actions
+    + skipEndBtn()
     + '<button type="button" class="text-btn" data-action="restart">Start over</button></div>'
     + modalHtml()
     + '</section>';
@@ -1941,21 +2054,22 @@ function renderStepBody(step) {
 }
 
 function renderStepActions(step) {
+  var restart = '<button type="button" class="text-btn" data-action="restart">Start over</button>';
   if (step.kind === "multi") {
     var n = knownFlavours(state.answers.flavours).length;
     var label = n ? "Continue with " + n : "Continue";
     return '<button type="button" class="primary" data-action="next">' + label + '</button>'
-      + '<button type="button" class="text-btn" data-action="restart">Start over</button>';
+      + skipEndBtn() + restart;
   }
   if (step.kind === "text") {
     var has = cleanText(state.answers.change, 600).length > 0;
     return '<button type="button" class="primary" id="next" data-action="next">' + (has ? "Continue" : "Skip") + '</button>'
-      + '<button type="button" class="text-btn" data-action="restart">Start over</button>';
+      + skipEndBtn() + restart;
   }
   if (step.kind === "contact") {
-    return '<button type="button" class="text-btn" data-action="restart">Start over</button>';
+    return restart;
   }
-  return '<button type="button" class="text-btn" data-action="restart">Start over</button>';
+  return skipEndBtn() + restart;
 }
 
 function ratingHtml(step) {
@@ -2109,7 +2223,13 @@ function renderAdmin() {
   if (times.length) {
     range = formatWhen(new Date(Math.min.apply(null, times)).toISOString()) + " – " + formatWhen(new Date(Math.max.apply(null, times)).toISOString());
   }
-  var cards = STEPS.filter(function (s) { return s.kind === "rating" || s.kind === "single" || s.kind === "multi"; }).map(function (step) {
+  var adminSteps = STEPS.concat(RETIRED_STEPS.filter(function (step) {
+    return responses.some(function (r) {
+      var v = r[step.id];
+      return v != null && v !== "";
+    });
+  }));
+  var cards = adminSteps.filter(function (s) { return s.kind === "rating" || s.kind === "single" || s.kind === "multi"; }).map(function (step) {
     if (step.kind === "rating") {
       var nums = ratingNums(responses, step.id);
       var rows = step.labels.map(function (label, i) {
@@ -2221,13 +2341,17 @@ function renderAdmin() {
     + '<div class="brand">' + miniMark() + '<span>Naughty Dates</span></div>'
     + '<span class="step-no">' + n + '</span></div>'
     + '<h1 class="admin-title">Kitchen notes</h1>'
-    + '<p class="hint">Everyone who tried one, on this device.' + (range ? " " + esc(range) + "." : "") + '</p>'
+    + '<p class="hint">Everyone who tried one, on this device.' + (range ? " " + esc(range) + "." : "") + (function () {
+      var partials = responses.filter(function (r) { return r.completed === false; }).length;
+      if (!partials) return "";
+      return " " + partials + " skipped to the end without finishing the email page.";
+    }()) + '</p>'
     + warning
     + '<div class="hero"><p class="kicker on-dark">On this device</p><div class="hero-grid">'
     + '<div class="stat"><b data-stat="count">' + n + '</b><span>Responses</span></div>'
-    + '<div class="stat"><b data-stat="overall">' + formatMean(overall) + '</b><span>Average liking</span></div>'
+    + '<div class="stat"><b data-stat="overall">' + formatMean(buyIntent) + '</b><span>Buy intent / 5</span></div>'
     + '<div class="stat"><b data-stat="buy">' + buyPct + '</b><span>Would buy</span></div>'
-    + '</div><p class="hero-note"><span>Chocolate ' + formatMean(chocolate) + '</span><span>Texture ' + formatMean(texture) + '</span><span>Buy intent ' + formatMean(buyIntent) + '/5</span><span>Too expensive ' + esc(dearMedian) + '</span><span>Too cheap ' + esc(cheapMedian) + '</span></p></div>'
+    + '</div><p class="hero-note"><span>Too expensive ' + esc(dearMedian) + '</span><span>Too cheap ' + esc(cheapMedian) + '</span></p></div>'
     + impressionCard
     + putCard
     + '<div class="actions">'
@@ -2247,7 +2371,10 @@ function renderAdmin() {
 
 function modalHtml() {
   if (state.modal === "restart") {
-    return '<dialog id="modal"><div class="sheet"><h3>Start over?</h3><p>This throws away the answers on screen. Saved responses from other people stay.</p>'
+    var restartCopy = state.savedRecordId
+      ? "Your answers so far are already saved. This goes back to the start for the next person."
+      : "This throws away the answers on screen. Saved responses from other people stay.";
+    return '<dialog id="modal"><div class="sheet"><h3>Start over?</h3><p>' + restartCopy + '</p>'
       + '<button type="button" class="primary" data-action="close-modal">Keep going</button>'
       + '<button type="button" class="danger" data-action="confirm-restart">Start over</button></div></dialog>';
   }
@@ -2316,6 +2443,9 @@ function boot() {
   if (draft && draftHasProgress(draft)) {
     state.answers = draft.answers;
     state.restored = true;
+    state.savedRecordId = draft.savedRecordId || "";
+    state.skippedToEnd = !!draft.skippedToEnd;
+    state.skipReturn = draft.skipReturn || null;
     if (draft.screen === "short") {
       state.screen = "short";
       state.shortStep = draft.shortStep || 0;
@@ -2427,6 +2557,7 @@ document.addEventListener("click", function (e) {
   else if (action === "rating") choose(STEPS[state.step], Number(value));
   else if (action === "flavour") toggleFlavour(value);
   else if (action === "next") nextStep();
+  else if (action === "skip-end") skipToEnd();
   else if (action === "skip-contact") submitScoresOnly();
   else if (action === "thanks-now") goStart();
   else if (action === "digit") pressDigit(value);
