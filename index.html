@@ -12,10 +12,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Naughty Dates">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Naughty Dates — Feedback</title>
 <style>
+  @font-face {
+    font-family: "Cookie";
+    src: url("cookie.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
   :root {
     --ink: #2A160F;
     --muted: #6A4536;
@@ -24,8 +32,10 @@
     --line: #E4D0BA;
     --caramel: #C47B2B;
     --choc: #6F3B22;
+    --logo-brown: #491E10;
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
     --sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --script: "Cookie", "Segoe Script", "Snell Roundhand", cursive;
   }
   * { box-sizing: border-box; }
   html {
@@ -89,11 +99,11 @@
   .lockup { text-align: center; transition: transform 0.15s ease; }
   .lockup.is-holding, .brand.is-holding { transform: scale(0.96); }
   .logo {
-    width: 210px;
+    width: 200px;
     height: auto;
     display: block;
-    margin: 8px auto 0;
-    filter: drop-shadow(0 14px 16px rgba(42, 22, 15, 0.22));
+    margin: 4px auto 0;
+    filter: drop-shadow(0 10px 14px rgba(42, 22, 15, 0.18));
   }
   .thanks .logo { width: 116px; margin-top: 0; }
   .kicker {
@@ -105,14 +115,20 @@
     margin: 14px 0 0;
   }
   .kicker.on-dark { color: #E7B56A; margin: 0 0 12px; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--ink); }
+  h1, h2, h3 {
+    font-family: var(--script);
+    font-weight: 400;
+    color: var(--logo-brown);
+    letter-spacing: 0.01em;
+  }
   .start h1 {
     font-size: 52px;
-    line-height: 0.92;
-    letter-spacing: -0.03em;
+    line-height: 1.12;
+    letter-spacing: 0.01em;
     margin: 6px 0 0;
+    color: var(--logo-brown);
   }
-  .start h1 em { font-style: italic; color: var(--choc); font-weight: 600; }
+  .start h1 em { font-style: normal; color: var(--logo-brown); font-weight: 400; }
   .tag {
     font-family: var(--serif);
     font-style: italic;
@@ -128,13 +144,14 @@
     max-width: 34rem;
   }
   h1.q {
-    font-size: 34px;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
+    font-size: 36px;
+    line-height: 1.18;
+    letter-spacing: 0.01em;
     text-align: left;
     margin: 12px 0 8px;
+    text-wrap: balance;
   }
-  h1.q.long { font-size: 26px; line-height: 1.22; }
+  h1.q.long { font-size: 30px; line-height: 1.22; }
   .hint {
     text-align: left;
     color: var(--muted);
@@ -361,9 +378,10 @@
   .thanks { text-align: center; }
   .thanks h1 {
     font-size: 48px;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
+    line-height: 1.12;
+    letter-spacing: 0.01em;
     margin: 6px 0 0;
+    color: var(--logo-brown);
   }
   .thanks .lead { margin-top: 10px; }
   .count-wrap { position: relative; width: 140px; height: 140px; margin: 18px auto 0; }
@@ -389,7 +407,7 @@
   }
   @keyframes drain { to { stroke-dashoffset: 326.7; } }
   .pin-screen { text-align: center; }
-  .pin-screen h1 { font-size: 40px; letter-spacing: -0.03em; margin: 8px 0; }
+  .pin-screen h1 { font-size: 42px; letter-spacing: 0.01em; margin: 8px 0; color: var(--logo-brown); }
   .dots { display: flex; justify-content: center; gap: 14px; margin: 18px 0 8px; }
   .dots span {
     width: 16px;
@@ -425,13 +443,15 @@
   }
   .key:disabled, button:disabled { opacity: 0.4; }
   .attract-title {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: 40px;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.16;
+    letter-spacing: 0.01em;
     text-align: center;
-    margin: 18px 0 8px;
+    margin: 14px 0 8px;
+    color: var(--logo-brown);
+    text-wrap: balance;
   }
   .wordmark {
     font-family: var(--serif);
@@ -480,9 +500,10 @@
   }
   .storage-flag[hidden] { display: none; }
   .admin-title {
-    font-size: 36px;
-    letter-spacing: -0.03em;
+    font-size: 38px;
+    letter-spacing: 0.01em;
     margin: 10px 0 4px;
+    color: var(--logo-brown);
   }
   .hero {
     background: #2A160F;
@@ -592,28 +613,28 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   @media (min-width: 800px) {
-    .start h1 { font-size: 68px; }
-    .attract-title { font-size: 64px; }
+    .start h1 { font-size: 72px; }
+    .attract-title { font-size: 60px; }
     .thumb { min-height: 240px; border-radius: 36px; }
     .thumb-icon { font-size: 120px; }
     .thumb b { font-size: 28px; }
     .wordmark { font-size: 36px; }
-    h1.q { font-size: 44px; }
-    h1.q.long { font-size: 34px; }
-    .thanks h1 { font-size: 60px; }
+    h1.q { font-size: 46px; }
+    h1.q.long { font-size: 36px; }
+    .thanks h1 { font-size: 64px; }
     .choice { min-height: 76px; font-size: 22px; }
     .rate { min-height: 84px; font-size: 32px; }
     .primary { min-height: 72px; font-size: 22px; }
     .screen { padding-left: 28px; padding-right: 28px; }
-    .logo { width: 240px; }
+    .logo { width: 230px; }
   }
   @media (max-width: 360px) {
-    .start h1 { font-size: 42px; }
-    .attract-title { font-size: 34px; }
+    .start h1 { font-size: 44px; }
+    .attract-title { font-size: 36px; }
     .thumb { min-height: 132px; }
     .thumb-icon { font-size: 64px; }
     .thumb b { font-size: 17px; }
-    h1.q { font-size: 30px; }
+    h1.q { font-size: 32px; }
     .screen { padding-left: 16px; padding-right: 16px; }
     .scale { gap: 6px; }
     .rate { min-height: 60px; font-size: 22px; border-radius: 14px; }
@@ -959,8 +980,10 @@ function logoMarkup(cls) {
 }
 
 function logoImg(kind) {
-  var cls = kind === "mini" ? "mini-logo" : "logo";
-  return '<img class="' + cls + '" src="logo.png" alt="" data-logo="1">';
+  if (kind === "mini") {
+    return '<img class="mini-logo" src="icon-192.png" alt="" data-logo="1">';
+  }
+  return '<img class="logo" src="logo.png" alt="Naughty Dates" data-logo="1">';
 }
 
 function miniMark() {
@@ -1844,14 +1867,12 @@ function renderStart() {
     + '<section class="screen attract" data-screen="start">'
     + '<div class="lockup" data-secret>'
     + logoImg()
-    + '<p class="wordmark"><em>Naughty</em> Dates</p>'
     + '</div>'
     + '<h1 class="attract-title">Tried a Naughty Date? What did you think?</h1>'
     + '<div class="thumbs">'
     + '<button type="button" class="thumb" data-action="up" aria-label="Thumbs up, loved it"><span class="thumb-icon" aria-hidden="true">👍</span><b>Loved it</b></button>'
     + '<button type="button" class="thumb" data-action="down" aria-label="Thumbs down, not for me"><span class="thumb-icon" aria-hidden="true">👎</span><b>Not for me</b></button>'
     + '</div>'
-    + '<p class="foot">A minute if you loved it. Two taps if you didn\'t.</p>'
     + '<p class="fine">Contains peanuts.</p>'
     + '</section>';
 }
