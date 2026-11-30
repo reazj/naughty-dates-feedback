@@ -26,7 +26,7 @@ The stall screen uses `logo.png` (the date mark and the “naughty date” wordm
 
 Hand the device over. The survey is mostly taps and takes under a minute. An abandoned survey returns to the start after two minutes without a touch, or sooner if someone taps **Start over**. After submit, a thank-you screen resets itself in about five seconds for the next person.
 
-The café question shows one single-piece price per person, chosen at random from `CAFE_TEST_PRICES` at the top of the script in `index.html` (currently £2, £3 and £4). The two price-chip questions use `PIECE_PRICE_CHIPS`. An email is stored only when the launch-consent box is ticked.
+After a thumbs up (or “Tell us more” from thumbs down), the survey asks whether they’d buy them, then the too-expensive and too-cheap prices for one piece in a café (`PIECE_PRICE_CHIPS` in `index.html`), then the detail questions, then email. An email is stored only when the launch-consent box is ticked.
 
 The opening screen is the first question: a thumbs up continues into the full survey, and a thumbs down asks what put them off. Either way it is saved.
 
